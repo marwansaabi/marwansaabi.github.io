@@ -656,7 +656,7 @@
   @media (max-width: 834px) {
     .section { padding: 96px 0; }
     .split { grid-template-columns: 1fr; gap: 48px; }
-    .split .window { transform: none; }
+    .split .window, .split.reverse .window { transform: none; }
     .split.reverse > :first-child { order: 0; }
     .bento { grid-template-columns: 1fr; }
     .tile-rnaseq, .tile-drug, .tile-melanoma { grid-column: auto; }
@@ -771,9 +771,24 @@
     </div>
   </section>
 
-  <!-- FEATURE 3: ALZHEIMER CLASSIFIER -->
-  <section class="section alt" aria-labelledby="alz-title">
+  <!-- FEATURE 3: HEALTH TRACKING -->
+  <section class="section alt" aria-labelledby="health-title">
     <div class="wrap split reverse">
+      <div>
+        <h2 class="headline" id="health-title" data-i18n-html="health.title">Health tracking from three messy sources. <span class="muted">Checked against a synthetic person with known answers.</span></h2>
+        <p class="copy" data-i18n-html="health.copy">A pipeline that joins a MyFitnessPal food diary, a weight spreadsheet and a Zepp smartwatch export into one validated daily table in DuckDB, then models energy expenditure with a Kalman smoother and what drives sleep and recovery with regressions. My own data stays on my laptop, so the public version runs on a synthetic person in the same raw formats: the smoother lands within <span class="num">61</span> kcal a day of the true expenditure, against <span class="num">99</span> for a 28-day rolling average. Built with Python, SQL, DuckDB, statsmodels and Streamlit.</p>
+        <div class="link-row">
+          <a class="chev-link" href="https://health-tracking-marwan.streamlit.app" target="_blank" rel="noopener" data-embed="health"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
+          <a class="chev-link" href="https://github.com/marwansaabi/health-tracking" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
+        </div>
+      </div>
+      <div class="window"><img src="health_preview.png" alt="Health tracking dashboard on the synthetic person: expenditure, intake and the weight trend next to the true weight" data-i18n-alt="health.alt" width="1600" height="1000" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- FEATURE 4: ALZHEIMER CLASSIFIER -->
+  <section class="section" aria-labelledby="alz-title">
+    <div class="wrap split">
       <div>
         <h2 class="headline" id="alz-title" data-i18n-html="alzf.title">Alzheimer's drug classifier. <span class="muted">Tested on chemistry it had never seen.</span></h2>
         <p class="copy" data-i18n-html="alzf.copy">A virtual screening model on 4,310 curated ChEMBL molecules encoded as Morgan fingerprints. Four models compared; Random Forest reached <span class="num">0.92</span> AUROC under scaffold-split cross-validation, a stricter and more honest test than a random split, which inflates it to <span class="num">0.96</span>. Built with Python, scikit-learn, XGBoost and RDKit.</p>
@@ -786,7 +801,7 @@
   </section>
 
   <!-- MORE WORK: BENTO -->
-  <section class="section" aria-labelledby="more-title">
+  <section class="section alt" aria-labelledby="more-title">
     <div class="wrap">
       <div class="center">
         <h2 class="headline" id="more-title" data-i18n-html="more.title">More work. <span class="muted">Computer vision, generative AI and genomics.</span></h2>
@@ -829,7 +844,7 @@
   </section>
 
   <!-- ABOUT -->
-  <section class="section alt" id="about" aria-labelledby="about-title">
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 class="visually-hidden" id="about-title" data-i18n="about.title">About</h2>
       <p class="statement" data-i18n-html="about.statement"><strong>I trained as a biologist, but the part I always enjoyed most was the data.</strong> Biostatistics was my favourite subject, and my undergraduate thesis turned photographs of salamanders into a number that could be measured and compared, work that later became part of a peer-reviewed paper. <strong>That's what took me to the MSc in Bioinformatics,</strong> and to building projects well beyond biology.</p>
@@ -837,7 +852,7 @@
   </section>
 
   <!-- TOOLKIT -->
-  <section class="section" id="skills" aria-labelledby="toolkit-title">
+  <section class="section alt" id="skills" aria-labelledby="toolkit-title">
     <div class="wrap">
       <h2 class="headline" id="toolkit-title" data-i18n="toolkit.title">The toolkit.</h2>
       <div class="specs">
@@ -872,7 +887,7 @@
   </section>
 
   <!-- EDUCATION -->
-  <section class="section alt" id="education" aria-labelledby="edu-title">
+  <section class="section" id="education" aria-labelledby="edu-title">
     <div class="wrap">
       <h2 class="headline" id="edu-title" data-i18n="edu.title">Education and research.</h2>
       <div class="records">
@@ -916,7 +931,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="section center contact" id="contact" aria-labelledby="contact-title">
+  <section class="section alt center contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <h2 class="headline" id="contact-title" data-i18n="contact.title">Let's work together.</h2>
       <p class="copy" data-i18n="contact.desc">I'm looking for a data analyst or data science internship or junior role in 2027, with a particular interest in health and life sciences data. Available in English, Spanish and Galician.</p>
@@ -1008,6 +1023,9 @@ const I18N = {
     "rnaseq.alt": "Panel de RNA-seq con volcano plot y MA plot",
     "alz.title": "Clasificador de fármacos para el Alzheimer.",
     "alz.desc": "Cribado virtual sobre datos curados de IC50 de ChEMBL con fingerprints de Morgan. Random Forest lideró los cuatro modelos comparados, con un AUROC de <span class=\"num\">0.92</span> validando por scaffold, una prueba más exigente con familias químicas nuevas que el reparto aleatorio (0.96).",
+    "health.title": "Seguimiento de salud a partir de tres fuentes desordenadas. <span class=\"muted\">Contrastado con una persona sintética cuyas respuestas se conocen.</span>",
+    "health.copy": "Un pipeline que une un diario de comidas de MyFitnessPal, una hoja de peso y la exportación de un reloj Zepp en una tabla diaria validada en DuckDB, y modela el gasto energético con un suavizador de Kalman y qué influye en el sueño y la recuperación con regresiones. Mis datos se quedan en mi portátil, así que la versión pública usa una persona sintética en los mismos formatos: el suavizador se queda a <span class=\"num\">61</span> kcal al día del gasto real, frente a <span class=\"num\">99</span> de una media móvil de 28 días. Hecho con Python, SQL, DuckDB, statsmodels y Streamlit.",
+    "health.alt": "Panel de seguimiento de salud con la persona sintética: gasto, ingesta y tendencia del peso junto al peso real",
     "alz.alt": "Curvas ROC que comparan KNN, SVM, Random Forest y XGBoost validando por scaffold",
     "mel.title": "Detección de melanoma, sin deep learning.",
     "mel.desc": "Segmentación Otsu, K-means y watershed seleccionada por IoU, y después 40 características de forma, color y textura y un SVM. Exactitud del <span class=\"num\">90.2%</span> y sensibilidad para melanoma del <span class=\"num\">84%</span> en ISIC 2018.",
@@ -1051,6 +1069,7 @@ const I18N = {
     "viewer.forecast": "Previsión de demanda en retail",
     "viewer.clinical": "¿Por qué fracasan los ensayos clínicos?",
     "viewer.drug": "Diseñador de fármacos con IA",
+    "viewer.health": "Seguimiento de salud",
     "viewer.rnaseq": "Panel de análisis de RNA-seq",
     "viewer.melanoma": "Detección de melanoma"
   },
@@ -1093,6 +1112,9 @@ const I18N = {
     "rnaseq.alt": "Panel de RNA-seq con volcano plot e MA plot",
     "alz.title": "Clasificador de fármacos para o Alzheimer.",
     "alz.desc": "Cribado virtual sobre datos curados de IC50 de ChEMBL con fingerprints de Morgan. Random Forest liderou os catro modelos comparados, cun AUROC de <span class=\"num\">0.92</span> validando por scaffold, unha proba máis esixente con familias químicas novas que o reparto aleatorio (0.96).",
+    "health.title": "Seguimento de saúde a partir de tres fontes desordenadas. <span class=\"muted\">Contrastado cunha persoa sintética da que se coñecen as respostas.</span>",
+    "health.copy": "Un pipeline que xunta un diario de comidas de MyFitnessPal, unha folla de peso e a exportación dun reloxo Zepp nunha táboa diaria validada en DuckDB, e modela o gasto enerxético cun suavizador de Kalman e que inflúe no sono e na recuperación con regresións. Os meus datos quedan no meu portátil, así que a versión pública usa unha persoa sintética nos mesmos formatos: o suavizador queda a <span class=\"num\">61</span> kcal ao día do gasto real, fronte a <span class=\"num\">99</span> dunha media móbil de 28 días. Feito con Python, SQL, DuckDB, statsmodels e Streamlit.",
+    "health.alt": "Panel de seguimento de saúde coa persoa sintética: gasto, inxestión e tendencia do peso xunto ao peso real",
     "alz.alt": "Curvas ROC que comparan KNN, SVM, Random Forest e XGBoost validando por scaffold",
     "mel.title": "Detección de melanoma, sen deep learning.",
     "mel.desc": "Segmentación Otsu, K-means e watershed seleccionada por IoU, e despois 40 características de forma, cor e textura e un SVM. Exactitude do <span class=\"num\">90.2%</span> e sensibilidade para melanoma do <span class=\"num\">84%</span> en ISIC 2018.",
@@ -1136,6 +1158,7 @@ const I18N = {
     "viewer.forecast": "Previsión de demanda en retail",
     "viewer.clinical": "Por que fracasan os ensaios clínicos?",
     "viewer.drug": "Deseñador de fármacos con IA",
+    "viewer.health": "Seguimento de saúde",
     "viewer.rnaseq": "Panel de análise de RNA-seq",
     "viewer.melanoma": "Detección de melanoma"
   }
@@ -1216,6 +1239,7 @@ const VIEWER_APPS = {
   forecast: { url: 'https://marwan-retail-demand-forecasting.streamlit.app', name: 'Retail demand forecasting' },
   clinical: { url: 'https://marwan-clinical-trials.streamlit.app', name: 'Why do clinical trials fail?' },
   drug: { url: 'https://marwan-drug-discovery.streamlit.app', name: 'AI drug designer' },
+  health: { url: 'https://health-tracking-marwan.streamlit.app', name: 'Health tracking' },
   rnaseq: { url: 'https://marwan-rnaseq-dashboard.streamlit.app', name: 'RNA-seq analysis dashboard' },
   melanoma: { url: 'https://marwan-melanoma-detection.streamlit.app', name: 'Melanoma detection' }
 };
