@@ -124,7 +124,7 @@ Neutral grays with a single blue, used only for things you can click.
 - **Label** (400, `12px` to `13px`): nav links, language switch, footer. Never uppercase.
 
 ### Named Rules
-**The Two-Tone Headline Rule.** A section headline names the thing in ink and states the result in gray, in one sentence ending with a period: "Retail demand forecasting. 4.8% better than the strongest baseline." No eyebrow label above it.
+**The Two-Tone Headline Rule.** A section headline names the thing in ink and states the result in gray, in one sentence ending with a period: "Why do clinical trials fail? Mostly for lack of patients, not safety." No eyebrow label above it.
 
 **The No-Em-Dash Rule.** No em dash or en-dash separator in visible text. Ranges use a plain hyphen (`2025-2027`).
 
@@ -132,7 +132,7 @@ Neutral grays with a single blue, used only for things you can click.
 
 Content sits in a `1080px` container (`860px` under `1068px`) with `22px` side padding (`16px` on phones). Sections are separated by background change and `128px` vertical padding (`96px` under `834px`, `80px` under `640px`).
 
-Each section uses a different composition, in this order: centered hero with a fanned stack of three screenshots; full-width centered feature (Forecasting); three two-column split features that alternate the image side (Clinical trials, Health tracking, Alzheimer's classifier); a 12-column bento with three tiles of different sizes (Melanoma 12, Drug Designer 7, RNA-seq 5); a large-type statement (About); three spec columns (Toolkit); a two-column record list (Education); a centered call to action (Contact).
+Each section uses a different composition, in this order: centered hero with a fanned stack of three screenshots; full-width centered feature (Clinical trials); two two-column split features that alternate the image side (Health tracking, Alzheimer's classifier); a 12-column bento with three tiles of different sizes (Melanoma 12, Drug Designer 7, RNA-seq 5); a large-type statement (About); three spec columns (Toolkit); a two-column record list (Education); a centered call to action (Contact).
 
 Breakpoints: `1068px` (narrower container), `960px` (nav collapses to the menu; the full nav needs about 830px in Spanish and Galician), `834px` (split, bento and specs go single column), `640px` (phone spacing, smaller hero stack).
 

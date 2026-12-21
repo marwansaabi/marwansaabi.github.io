@@ -19,7 +19,7 @@ A personal portfolio that gets Marwan a data science internship by proving, not 
 Two combined, user-confirmed differentiators:
 
 1. He ships full working systems, not just notebooks or research writeups. Every project links to a live, deployed app and its code, not a static write-up. (Evidence: the site's own history shows a deliberate pivot away from a narrow "Bioinformatician" framing toward "builds machine learning systems end to end... and ships them as working applications.")
-2. A hybrid profile: biology/bioinformatics training combined with ML engineering, applied with the same methodological rigor (backtesting, cross-validation, honest baselines) across domains a typical candidate would specialize narrowly in (retail, dermatology/CV, drug discovery, genomics).
+2. A hybrid profile: biology/bioinformatics training combined with ML engineering, applied with the same methodological rigor (backtesting, cross-validation, honest baselines) across domains a typical candidate would specialize narrowly in (clinical trials, dermatology/CV, drug discovery, genomics).
 
 ## Operating Context
 
@@ -44,8 +44,8 @@ Two combined, user-confirmed differentiators:
 
 ## Evidence on Hand
 
-- Project metrics shown on cards are real results from Marwan's own work and must never be invented, rounded misleadingly, or replaced with placeholder numbers: e.g. Retail Demand Forecasting (wMAPE 55.8%, +4.8% vs. best baseline), Melanoma Detection (0.735 mean IoU, 90.2% accuracy, 84% sensitivity, ISIC 2018).
-- Project preview images are real captures, not decoration: a live screenshot of each Streamlit app (retail, drug designer, RNA-seq dashboard) or a real methodology figure pulled from the project's own repo (the melanoma segmentation figure, from `figures/segmentation_example.png` in that repo). Treat them as evidence, not stock imagery, when replacing or regenerating them.
+- Project metrics shown on cards are real results from Marwan's own work and must never be invented, rounded misleadingly, or replaced with placeholder numbers: e.g. Clinical Trials Analysis (38% of failed trials stopped for low recruitment), Melanoma Detection (0.735 mean IoU, 90.2% accuracy, 84% sensitivity, ISIC 2018).
+- Project preview images are real captures, not decoration: a live screenshot of each Streamlit app (health tracking, drug designer, RNA-seq dashboard) or a real methodology figure pulled from the project's own repo (the melanoma segmentation figure, from `figures/segmentation_example.png` in that repo). Treat them as evidence, not stock imagery, when replacing or regenerating them.
 - No testimonials, employer references, press mentions, or third-party endorsements exist. Future work must not fabricate any.
 - CV (`Marwan_El_Saabi_CV.pdf`) is the authoritative, up-to-date resume; the site's claims should stay consistent with it.
 

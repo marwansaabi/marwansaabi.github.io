@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marwan El Saabi - Data Analysis &amp; Data Science | Python, SQL</title>
-<meta name="description" content="Portfolio of Marwan El Saabi, a biologist and MSc Bioinformatics student open to data analyst and data science roles: SQL, forecasting, machine learning and health data.">
+<meta name="description" content="Portfolio of Marwan El Saabi, Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student: SQL, machine learning and health data.">
 <meta property="og:title" content="Marwan El Saabi - Data Analysis &amp; Data Science | Python, SQL">
-<meta property="og:description" content="Biologist and MSc Bioinformatics student open to data analyst and data science roles: SQL, forecasting, machine learning and health data.">
+<meta property="og:description" content="Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student: SQL, machine learning and health data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marwansaabi.github.io">
 <meta property="og:image" content="https://marwansaabi.github.io/og-image.png?v=2">
@@ -374,6 +374,8 @@
   .tile .link-row { margin-top: 20px; }
   .tile .chev-link { font-size: 15px; }
 
+  .tiles-alt .tile { background: var(--bg-alt); }
+
   .tile-media {
     margin-top: auto;
     padding-top: 40px;
@@ -726,7 +728,7 @@
   <header class="hero">
     <div class="wrap">
       <h1 data-i18n-html="hero.title"><span class="muted">From biology</span><br>to data.</h1>
-      <p class="lede" data-i18n="hero.lede">I analyse data with Python and SQL, from messy raw data to models and dashboards people can actually use. Open to data analyst and data science internships.</p>
+      <p class="lede" data-i18n="hero.lede">I analyse data with Python and SQL, from messy raw data to models and dashboards people can actually use. Currently a Machine Learning &amp; Genomics Intern at Gradiant.</p>
       <div class="cta">
         <a href="#projects" class="btn" data-i18n="hero.cta">See the work</a>
         <a href="https://github.com/marwansaabi" class="chev-link" target="_blank" rel="noopener"><span data-i18n="hero.github">GitHub profile</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
@@ -735,44 +737,28 @@
       <div class="stage" aria-hidden="true">
         <div class="window w-left chart"><img src="alzheimer_preview.jpg" alt="" width="1100" height="899"></div>
         <div class="window w-right"><img src="drugdesigner_preview.jpg" alt="" width="1600" height="1000"></div>
-        <div class="window w-center"><img src="retail_preview.jpg" alt="" width="1600" height="960" fetchpriority="high"></div>
+        <div class="window w-center"><img src="health_preview.png" alt="" width="1600" height="1000" fetchpriority="high"></div>
       </div>
     </div>
   </header>
 
-  <!-- FEATURE 1: FORECASTING -->
-  <section class="section alt center" id="projects" aria-labelledby="forecast-title">
+  <!-- FEATURE 1: CLINICAL TRIALS -->
+  <section class="section alt center" id="projects" aria-labelledby="clin-title">
     <div class="wrap">
-      <h2 class="headline" id="forecast-title" data-i18n-html="forecast.title">Retail demand forecasting. <span class="muted"><span class="num">4.8%</span> better than the strongest baseline.</span></h2>
-      <p class="copy" data-i18n="forecast.copy">Weekly SKU-level forecasts on more than a million real e-commerce transactions. A global LightGBM model, benchmarked against naive, seasonal-naive and moving-average baselines under rolling-origin backtesting, with every feature read at the forecast origin to rule out leakage.</p>
+      <h2 class="headline" id="clin-title" data-i18n-html="clin.title">Why do clinical trials fail? <span class="muted">Mostly for lack of patients, not safety.</span></h2>
+      <p class="copy" data-i18n-html="clin.copy">A SQL analysis of more than 600,000 studies from ClinicalTrials.gov: an ETL from the AACT PostgreSQL database into DuckDB, reusable views, data-quality fixes and 39,000 free-text stop reasons grouped into categories. <span class="num">38%</span> of failed trials that give a reason stopped because they could not recruit enough patients. Built with SQL, DuckDB, Python and Streamlit.</p>
       <div class="link-row">
-        <a class="chev-link" href="https://marwan-retail-demand-forecasting.streamlit.app" target="_blank" rel="noopener" data-embed="forecast"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-        <a class="chev-link" href="https://github.com/marwansaabi/retail-demand-forecasting" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
+        <a class="chev-link" href="https://marwan-clinical-trials.streamlit.app" target="_blank" rel="noopener" data-embed="clinical"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
+        <a class="chev-link" href="https://github.com/marwansaabi/clinical-trials-analysis" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
       </div>
       <figure class="feature-media">
-        <div class="window has-try"><a class="btn try-btn" href="https://marwan-retail-demand-forecasting.streamlit.app" target="_blank" rel="noopener" data-embed="forecast"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.6v10.8a.6.6 0 0 0 .9.5l9-5.4a.6.6 0 0 0 0-1L2.4 1.1a.6.6 0 0 0-.9.5z"/></svg><span data-i18n="viewer.try">Try it here</span></a><img src="retail_preview.jpg" alt="Retail Demand Forecasting app: backtest metrics and model comparison table" data-i18n-alt="forecast.alt" width="1600" height="960" loading="lazy"></div>
-        <figcaption class="caption" data-i18n="forecast.caption">Backtest results, averaged over every fold and SKU.</figcaption>
+        <div class="window chart"><img src="clinical_preview.png" alt="Bar chart: low recruitment is the most common reason why clinical trials stop early (38%)" data-i18n-alt="clin.alt" width="1600" height="1000" loading="lazy"></div>
       </figure>
     </div>
   </section>
 
-  <!-- FEATURE 2: CLINICAL TRIALS -->
-  <section class="section" aria-labelledby="clin-title">
-    <div class="wrap split">
-      <div>
-        <h2 class="headline" id="clin-title" data-i18n-html="clin.title">Why do clinical trials fail? <span class="muted">Mostly for lack of patients, not safety.</span></h2>
-        <p class="copy" data-i18n-html="clin.copy">A SQL analysis of more than 600,000 studies from ClinicalTrials.gov: an ETL from the AACT PostgreSQL database into DuckDB, reusable views, data-quality fixes and 39,000 free-text stop reasons grouped into categories. <span class="num">38%</span> of failed trials that give a reason stopped because they could not recruit enough patients. Built with SQL, DuckDB, Python and Streamlit.</p>
-        <div class="link-row">
-          <a class="chev-link" href="https://marwan-clinical-trials.streamlit.app" target="_blank" rel="noopener" data-embed="clinical"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-          <a class="chev-link" href="https://github.com/marwansaabi/clinical-trials-analysis" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-        </div>
-      </div>
-      <div class="window chart"><img src="clinical_preview.png" alt="Bar chart: low recruitment is the most common reason why clinical trials stop early (38%)" data-i18n-alt="clin.alt" width="1600" height="1000" loading="lazy"></div>
-    </div>
-  </section>
-
-  <!-- FEATURE 3: HEALTH TRACKING -->
-  <section class="section alt" aria-labelledby="health-title">
+  <!-- FEATURE 2: HEALTH TRACKING -->
+  <section class="section" aria-labelledby="health-title">
     <div class="wrap split reverse">
       <div>
         <h2 class="headline" id="health-title" data-i18n-html="health.title">Health tracking from three messy sources. <span class="muted">Checked against a synthetic person with known answers.</span></h2>
@@ -786,8 +772,8 @@
     </div>
   </section>
 
-  <!-- FEATURE 4: ALZHEIMER CLASSIFIER -->
-  <section class="section" aria-labelledby="alz-title">
+  <!-- FEATURE 3: ALZHEIMER CLASSIFIER -->
+  <section class="section alt" aria-labelledby="alz-title">
     <div class="wrap split">
       <div>
         <h2 class="headline" id="alz-title" data-i18n-html="alzf.title">Alzheimer's drug classifier. <span class="muted">Tested on chemistry it had never seen.</span></h2>
@@ -801,7 +787,7 @@
   </section>
 
   <!-- MORE WORK: BENTO -->
-  <section class="section alt" aria-labelledby="more-title">
+  <section class="section tiles-alt" aria-labelledby="more-title">
     <div class="wrap">
       <div class="center">
         <h2 class="headline" id="more-title" data-i18n-html="more.title">More work. <span class="muted">Computer vision, generative AI and genomics.</span></h2>
@@ -844,7 +830,7 @@
   </section>
 
   <!-- ABOUT -->
-  <section class="section" id="about" aria-labelledby="about-title">
+  <section class="section alt" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 class="visually-hidden" id="about-title" data-i18n="about.title">About</h2>
       <p class="statement" data-i18n-html="about.statement"><strong>I trained as a biologist, but the part I always enjoyed most was the data.</strong> Biostatistics was my favourite subject, and my undergraduate thesis turned photographs of salamanders into a number that could be measured and compared, work that later became part of a peer-reviewed paper. <strong>That's what took me to the MSc in Bioinformatics,</strong> and to building projects well beyond biology.</p>
@@ -852,7 +838,7 @@
   </section>
 
   <!-- TOOLKIT -->
-  <section class="section alt" id="skills" aria-labelledby="toolkit-title">
+  <section class="section" id="skills" aria-labelledby="toolkit-title">
     <div class="wrap">
       <h2 class="headline" id="toolkit-title" data-i18n="toolkit.title">The toolkit.</h2>
       <div class="specs">
@@ -868,8 +854,7 @@
         <div>
           <h3 data-i18n="toolkit.model">Modelling</h3>
           <dl>
-            <dt>Machine learning</dt><dd data-i18n="sk.ml">LightGBM, XGBoost, model benchmarking, cross-validation</dd>
-            <dt data-i18n="sk.ts">Time series forecasting</dt><dd data-i18n="sk.tsd">Rolling-origin backtesting, demand models, wMAPE / MASE</dd>
+            <dt>Machine learning</dt><dd data-i18n="sk.ml">XGBoost, model benchmarking, cross-validation</dd>
             <dt data-i18n="sk.genai">Generative AI</dt><dd data-i18n="sk.genaid">LLM APIs (Google Gemini), generation with rule-based validation</dd>
           </dl>
         </div>
@@ -887,7 +872,7 @@
   </section>
 
   <!-- EDUCATION -->
-  <section class="section" id="education" aria-labelledby="edu-title">
+  <section class="section alt" id="education" aria-labelledby="edu-title">
     <div class="wrap">
       <h2 class="headline" id="edu-title" data-i18n="edu.title">Experience, education and research.</h2>
       <div class="records">
@@ -939,10 +924,10 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="section alt center contact" id="contact" aria-labelledby="contact-title">
+  <section class="section center contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <h2 class="headline" id="contact-title" data-i18n="contact.title">Let's work together.</h2>
-      <p class="copy" data-i18n="contact.desc">I'm looking for a data analyst or data science internship or junior role in 2027, with a particular interest in health and life sciences data. Available in English, Spanish and Galician.</p>
+      <h2 class="headline" id="contact-title" data-i18n="contact.title">Get in touch.</h2>
+      <p class="copy" data-i18n="contact.desc">Happy to talk about data, machine learning or any of these projects, in English, Spanish or Galician.</p>
       <div class="contact-actions">
         <a href="mailto:marwansaabi@gmail.com" class="btn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
@@ -994,7 +979,7 @@
 const I18N = {
   es: {
     "meta.title": "Marwan El Saabi - Análisis y ciencia de datos | Python, SQL",
-    "meta.description": "Portfolio de Marwan El Saabi, biólogo y estudiante del Máster en Bioinformática, abierto a puestos de analista de datos y ciencia de datos: SQL, previsión de demanda, machine learning y datos de salud.",
+    "meta.description": "Portfolio de Marwan El Saabi, becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática: SQL, machine learning y datos de salud.",
     "nav.work": "Proyectos",
     "nav.about": "Sobre mí",
     "nav.toolkit": "Herramientas",
@@ -1004,17 +989,13 @@ const I18N = {
     "lang.group": "Idioma",
     "cta.cv": "Descargar CV",
     "hero.title": "<span class=\"muted\">De la biología</span><br>a los datos.",
-    "hero.lede": "Analizo datos con Python y SQL, desde datos en bruto y desordenados hasta modelos y cuadros de mando que se pueden usar de verdad. Busco prácticas de analista de datos o ciencia de datos.",
+    "hero.lede": "Analizo datos con Python y SQL, desde datos en bruto y desordenados hasta modelos y cuadros de mando que se pueden usar de verdad. Ahora mismo, becario de Machine Learning y Genómica en Gradiant.",
     "hero.cta": "Ver proyectos",
     "hero.github": "Perfil de GitHub",
     "link.tryLive": "Probar la app",
     "link.viewCode": "Ver el código",
     "link.live": "App en vivo",
     "link.code": "Código",
-    "forecast.title": "Previsión de demanda en retail. <span class=\"muted\"><span class=\"num\">4.8%</span> mejor que el baseline más fuerte.</span>",
-    "forecast.copy": "Previsiones semanales por SKU sobre más de un millón de transacciones reales de e-commerce. Un modelo global LightGBM comparado con baselines naive, naive estacional y de media móvil mediante backtesting con origen móvil, con cada variable leída en el origen de la previsión para descartar fugas de información.",
-    "forecast.alt": "App de previsión de demanda en retail: métricas del backtest y tabla de comparación de modelos",
-    "forecast.caption": "Resultados del backtest, promediados en todos los folds y SKUs.",
     "drug.title": "Diseñador de fármacos con IA. <span class=\"muted\">Un LLM propone. RDKit valida.</span>",
     "drug.copy": "Gemini genera moléculas candidatas como cadenas SMILES, un motor de validación quimioinformática descarta las estructuras físicamente imposibles y las que superan el filtro se representan como modelos 3D optimizados. Hecho con Python, Streamlit, la API de Gemini y RDKit.",
     "drug.alt": "Resultados del diseñador de fármacos con IA: cinco moléculas generadas y validadas por RDKit, la primera en estructura 2D y modelo 3D",
@@ -1046,9 +1027,7 @@ const I18N = {
     "toolkit.tools": "Herramientas e infraestructura",
     "sk.sql": "Modelado relacional, diseño ER, consultas",
     "sk.matlab": "Redes neuronales, SVM y procesamiento de imágenes",
-    "sk.ml": "LightGBM, XGBoost, comparación de modelos, validación cruzada",
-    "sk.ts": "Previsión de series temporales",
-    "sk.tsd": "Backtesting con origen móvil, modelos de demanda, wMAPE / MASE",
+    "sk.ml": "XGBoost, comparación de modelos, validación cruzada",
     "sk.genai": "IA generativa",
     "sk.genaid": "APIs de LLM (Google Gemini), generación con validación basada en reglas",
     "sk.streamlit": "Aplicaciones de datos interactivas",
@@ -1070,15 +1049,14 @@ const I18N = {
     "edu.bsc": "Grado en Biología (mención en Biotecnología)",
     "edu.uvigo": "Universidade de Vigo",
     "edu.english": "Inglés B2 (CertAcles)",
-    "contact.title": "Trabajemos juntos.",
-    "contact.desc": "Busco prácticas o un puesto junior de analista de datos o ciencia de datos en 2027, con especial interés en los datos de salud y de ciencias de la vida. Disponible en inglés, español y gallego.",
+    "contact.title": "Hablemos.",
+    "contact.desc": "Encantado de hablar de datos, machine learning o cualquiera de estos proyectos, en inglés, español o gallego.",
     "contact.email": "Escríbeme",
     "footer.tagline": "Análisis de datos y machine learning. A Coruña, España.",
     "viewer.try": "Pruébala aquí",
     "viewer.open": "Abrir en una pestaña nueva",
     "viewer.close": "Cerrar",
     "viewer.loading": "Arrancando la app. Puede tardar unos segundos.",
-    "viewer.forecast": "Previsión de demanda en retail",
     "viewer.clinical": "¿Por qué fracasan los ensayos clínicos?",
     "viewer.drug": "Diseñador de fármacos con IA",
     "viewer.health": "Seguimiento de salud",
@@ -1087,7 +1065,7 @@ const I18N = {
   },
   gl: {
     "meta.title": "Marwan El Saabi - Análise e ciencia de datos | Python, SQL",
-    "meta.description": "Portfolio de Marwan El Saabi, biólogo e estudante do Mestrado en Bioinformática, aberto a postos de analista de datos e ciencia de datos: SQL, previsión de demanda, machine learning e datos de saúde.",
+    "meta.description": "Portfolio de Marwan El Saabi, bolseiro de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática: SQL, machine learning e datos de saúde.",
     "nav.work": "Proxectos",
     "nav.about": "Sobre min",
     "nav.toolkit": "Ferramentas",
@@ -1097,17 +1075,13 @@ const I18N = {
     "lang.group": "Idioma",
     "cta.cv": "Descargar CV",
     "hero.title": "<span class=\"muted\">Da bioloxía</span><br>aos datos.",
-    "hero.lede": "Analizo datos con Python e SQL, dende datos en bruto e desordenados ata modelos e cadros de mando que se poden usar de verdade. Busco prácticas de analista de datos ou ciencia de datos.",
+    "hero.lede": "Analizo datos con Python e SQL, dende datos en bruto e desordenados ata modelos e cadros de mando que se poden usar de verdade. Agora mesmo, bolseiro de Machine Learning e Xenómica en Gradiant.",
     "hero.cta": "Ver proxectos",
     "hero.github": "Perfil de GitHub",
     "link.tryLive": "Probar a app",
     "link.viewCode": "Ver o código",
     "link.live": "App en directo",
     "link.code": "Código",
-    "forecast.title": "Previsión de demanda en retail. <span class=\"muted\"><span class=\"num\">4.8%</span> mellor que o baseline máis forte.</span>",
-    "forecast.copy": "Previsións semanais por SKU sobre máis dun millón de transaccións reais de e-commerce. Un modelo global LightGBM comparado con baselines naive, naive estacional e de media móbil mediante backtesting con orixe móbil, con cada variable lida na orixe da previsión para descartar fugas de información.",
-    "forecast.alt": "App de previsión de demanda en retail: métricas do backtest e táboa de comparación de modelos",
-    "forecast.caption": "Resultados do backtest, promediados en todos os folds e SKUs.",
     "drug.title": "Deseñador de fármacos con IA. <span class=\"muted\">Un LLM propón. RDKit valida.</span>",
     "drug.copy": "Gemini xera moléculas candidatas como cadeas SMILES, un motor de validación quimioinformática descarta as estruturas fisicamente imposibles e as que superan o filtro represéntanse como modelos 3D optimizados. Feito con Python, Streamlit, a API de Gemini e RDKit.",
     "drug.alt": "Resultados do deseñador de fármacos con IA: cinco moléculas xeradas e validadas por RDKit, a primeira en estrutura 2D e modelo 3D",
@@ -1139,9 +1113,7 @@ const I18N = {
     "toolkit.tools": "Ferramentas e infraestrutura",
     "sk.sql": "Modelado relacional, deseño ER, consultas",
     "sk.matlab": "Redes neuronais, SVM e procesamento de imaxes",
-    "sk.ml": "LightGBM, XGBoost, comparación de modelos, validación cruzada",
-    "sk.ts": "Previsión de series temporais",
-    "sk.tsd": "Backtesting con orixe móbil, modelos de demanda, wMAPE / MASE",
+    "sk.ml": "XGBoost, comparación de modelos, validación cruzada",
     "sk.genai": "IA xerativa",
     "sk.genaid": "APIs de LLM (Google Gemini), xeración con validación baseada en regras",
     "sk.streamlit": "Aplicacións de datos interactivas",
@@ -1163,15 +1135,14 @@ const I18N = {
     "edu.bsc": "Grao en Bioloxía (mención en Biotecnoloxía)",
     "edu.uvigo": "Universidade de Vigo",
     "edu.english": "Inglés B2 (CertAcles)",
-    "contact.title": "Traballemos xuntos.",
-    "contact.desc": "Busco prácticas ou un posto júnior de analista de datos ou ciencia de datos en 2027, con especial interese nos datos de saúde e de ciencias da vida. Dispoñible en inglés, español e galego.",
+    "contact.title": "Falemos.",
+    "contact.desc": "Encantado de falar de datos, machine learning ou calquera destes proxectos, en inglés, español ou galego.",
     "contact.email": "Escríbeme",
     "footer.tagline": "Análise de datos e machine learning. A Coruña, España.",
     "viewer.try": "Próbaa aquí",
     "viewer.open": "Abrir nunha pestana nova",
     "viewer.close": "Pechar",
     "viewer.loading": "Arrancando a app. Pode tardar uns segundos.",
-    "viewer.forecast": "Previsión de demanda en retail",
     "viewer.clinical": "Por que fracasan os ensaios clínicos?",
     "viewer.drug": "Deseñador de fármacos con IA",
     "viewer.health": "Seguimento de saúde",
@@ -1252,7 +1223,6 @@ langButtons.forEach(btn => {
 
 // Live app viewer: on desktop, live-app links open the app inside the page.
 const VIEWER_APPS = {
-  forecast: { url: 'https://marwan-retail-demand-forecasting.streamlit.app', name: 'Retail demand forecasting' },
   clinical: { url: 'https://marwan-clinical-trials.streamlit.app', name: 'Why do clinical trials fail?' },
   drug: { url: 'https://marwan-drug-discovery.streamlit.app', name: 'AI drug designer' },
   health: { url: 'https://health-tracking-marwan.streamlit.app', name: 'Health tracking' },
