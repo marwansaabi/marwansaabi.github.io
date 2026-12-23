@@ -81,9 +81,9 @@
         "purpose": "All transitions and the hero entrance."
       },
       {
-        "name": "hero-fan",
-        "value": "1.6s, 0.25s delay",
-        "purpose": "The three hero screenshots fan out from a visible stacked state once on load. The page's only entrance animation."
+        "name": "scroll-story",
+        "value": "scroll-linked",
+        "purpose": "One set of 3D pieces rebuilds itself between the hero and the first three projects."
       }
     ],
     "breakpoints": [
@@ -167,16 +167,16 @@
     "northStar": "The Product Page",
     "overview": "The portfolio is presented the way a product launch page presents a product: one idea per section, a headline that states the result, and the real thing shown big. Here the \"products\" are the projects, and the imagery is always a real screenshot of the live app or a real figure from the project's repo. The layout is generous, light and quiet so the work carries the page.\n\nThis replaced an earlier editorial \"lab notebook\" look (warm paper, serif type, terracotta accent, \"Fig. NN\" captions). None of that vocabulary carries over.",
     "keyCharacteristics": [
-      "White and light-gray sections alternating; one blue for links and buttons, nothing else colored.",
+      "White and light-gray sections alternating; one blue for links, buttons and the key element of the 3D scene.",
       "One sans family (Geist) for everything, large and tightly tracked for headlines.",
       "Two-tone headlines: the subject in ink, the claim in gray, inside the same sentence.",
-      "Real screenshots framed as soft-shadowed windows; no illustrations, no fake UI.",
-      "Projects get different compositions by importance: full-width feature, split feature, then a bento of the rest."
+      "One set of 3D pieces forms every figure in the story; real screenshots elsewhere, no fake UI.",
+      "Projects get different compositions by importance: an act in the 3D story, a split feature, then a bento of the rest."
     ],
     "rules": [
       {
         "name": "The Blue Means Click Rule",
-        "body": "Blue appears only on interactive elements. Never use it for emphasis, decoration or headings.",
+        "body": "In the interface, blue appears only on interactive elements. The one exception is the 3D scene.",
         "section": "colors"
       },
       {
