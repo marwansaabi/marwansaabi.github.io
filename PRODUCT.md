@@ -8,18 +8,18 @@ web
 
 ## Users
 
-Recruiters and hiring managers evaluating Marwan for data science / machine learning internships (2026-27), plus technical reviewers who click through from the site into the live Streamlit apps and GitHub repos to verify the work firsthand. Secondary: contacts open to bioinformatics, forecasting, or health-data collaborations.
+Recruiters and hiring managers evaluating Marwan for AI / machine learning roles applied to health (2026-27), plus technical reviewers who click through from the site into the live Streamlit apps and GitHub repos to verify the work firsthand. Secondary: contacts open to health-data or bioinformatics collaborations.
 
 ## Product Purpose
 
-A personal portfolio that gets Marwan a data science internship by proving, not just claiming, that he can build and ship working machine learning systems end to end. Success is a recruiter reading a project card, clicking through to a live app or repo, and coming away convinced the work is real and rigorous.
+A personal portfolio that gets Marwan work in AI applied to health by proving, not just claiming, that he can build and ship working machine learning systems end to end. Success is a recruiter reading a project card, clicking through to a live app or repo, and coming away convinced the work is real and rigorous.
 
 ## Positioning
 
 Two combined, user-confirmed differentiators:
 
 1. He ships full working systems, not just notebooks or research writeups. Every project links to a live, deployed app and its code, not a static write-up. (Evidence: the site's own history shows a deliberate pivot away from a narrow "Bioinformatician" framing toward "builds machine learning systems end to end... and ships them as working applications.")
-2. A hybrid profile: biology/bioinformatics training combined with ML engineering, applied with the same methodological rigor (backtesting, cross-validation, honest baselines) across domains a typical candidate would specialize narrowly in (clinical trials, dermatology/CV, drug discovery, genomics).
+2. The intersection of technology and health: biology/bioinformatics training combined with machine learning, applied with the same methodological rigor (cross-validation, honest baselines) to medical imaging, drugs, clinical trials and genomics. Named "AI applied to health" on the site. It is a focus, not a job title: do not present him as an "engineer" in this field.
 
 ## Operating Context
 
@@ -31,7 +31,7 @@ Two combined, user-confirmed differentiators:
 
 ## Capabilities and Constraints
 
-- Plain static HTML/CSS/JS, one `index.html`, no framework, no build step, no package manager. Preview images are committed files referenced by relative path.
+- Plain static HTML/CSS/JS: `index.html` plus the 3D scene in `js/`, with Three.js vendored in `vendor/three`. No framework, no build step, no package manager. Preview images are committed files referenced by relative path.
 - No CMS, no backend, no forms; the "contact" surface is mailto/LinkedIn/GitHub/CV-download links only.
 - Must remain deployable as-is via GitHub Pages (no build pipeline to introduce without a reason).
 
@@ -52,7 +52,7 @@ Two combined, user-confirmed differentiators:
 ## Product Principles
 
 1. Every claim must be independently verifiable: a live app and/or a code link sits behind each project, and preview images are real captures, never illustrations standing in for a result.
-2. Shipped, working systems outrank polished narrative. Breadth across unrelated domains, held to the same rigor, is the point, not a distraction to be narrowed away.
+2. Shipped, working systems outrank polished narrative. Breadth across health problems, held to the same rigor, is the point.
 3. The site and the CV must stay factually consistent with each other and with LinkedIn: same titles, same dates, same degree name.
 4. The portfolio's scope is deliberately professional/technical; non-technical work history has its place on the CV, not here.
 5. Prefer honest limitations over inflated claims (e.g. the melanoma project states its dataset size and methodology caveats rather than overselling accuracy).

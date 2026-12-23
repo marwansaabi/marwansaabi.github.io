@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marwan El Saabi - Data Analysis &amp; Data Science | Python, SQL</title>
-<meta name="description" content="Portfolio of Marwan El Saabi, Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student: SQL, machine learning and health data.">
-<meta property="og:title" content="Marwan El Saabi - Data Analysis &amp; Data Science | Python, SQL">
-<meta property="og:description" content="Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student: SQL, machine learning and health data.">
+<title>Marwan El Saabi - AI and Machine Learning for Health</title>
+<meta name="description" content="Portfolio of Marwan El Saabi, Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student: machine learning and data analysis applied to health.">
+<meta property="og:title" content="Marwan El Saabi - AI and Machine Learning for Health">
+<meta property="og:description" content="Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student: machine learning and data analysis applied to health.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marwansaabi.github.io">
-<meta property="og:image" content="https://marwansaabi.github.io/og-image.png?v=2">
+<meta property="og:image" content="https://marwansaabi.github.io/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marwan El Saabi, from biology to data">
+<meta property="og:image:alt" content="Marwan El Saabi, artificial intelligence applied to health">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://marwansaabi.github.io/og-image.png?v=2">
+<meta name="twitter:image" content="https://marwansaabi.github.io/og-image.png?v=3">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d1d1f'/><text x='50' y='71' font-family='Helvetica Neue,Helvetica,Arial,sans-serif' font-weight='700' font-size='60' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -230,21 +230,6 @@
   .window.chart img { object-fit: contain; background: #fff; padding: 3% 4%; }
 
   /* ---------- HERO ---------- */
-  .hero {
-    padding: 88px 0 120px;
-    text-align: center;
-    overflow: clip;
-  }
-
-  .hero h1 {
-    font-size: clamp(3rem, 8.4vw, 6rem);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-  .hero h1 .muted { color: var(--ink-3); }
-
   .lede {
     max-width: 34ch;
     margin: 28px auto 0;
@@ -253,40 +238,6 @@
     letter-spacing: -0.01em;
     color: var(--ink-2);
     text-wrap: balance;
-  }
-
-  .hero .cta {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px 28px;
-    margin-top: 36px;
-  }
-
-  .stage {
-    position: relative;
-    max-width: 1000px;
-    margin: 80px auto 0;
-    aspect-ratio: 1000 / 470;
-  }
-
-  .stage .window {
-    position: absolute;
-    top: 0;
-    left: 19%;
-    width: 62%;
-    animation: fan 1.6s var(--ease-out) 0.25s both;
-  }
-  .stage .w-center { z-index: 2; animation-name: rise; }
-  .stage .w-left { z-index: 1; transform: translate(-48%, 9%) rotate(-5deg) scale(0.84); }
-  .stage .w-right { z-index: 1; transform: translate(48%, 9%) rotate(5deg) scale(0.84); }
-
-  @keyframes fan {
-    from { transform: translate(0, 4%) rotate(0deg) scale(0.9); }
-  }
-  @keyframes rise {
-    from { transform: translateY(4%) scale(0.96); }
   }
 
   /* ---------- SECTIONS ---------- */
@@ -318,10 +269,6 @@
   .section .link-row { margin-top: 28px; }
 
   /* Feature: centered stack */
-  .feature-media {
-    margin: 72px auto 0;
-    max-width: 980px;
-  }
   .caption {
     margin-top: 20px;
     text-align: center;
@@ -399,23 +346,6 @@
   .tile-alz { grid-column: span 5; }
   .tile-alz .tile-media img { aspect-ratio: 5 / 4; object-fit: contain; background: #fff; padding: 12px; }
 
-  .tile-melanoma {
-    grid-column: span 12;
-    display: grid;
-    grid-template-columns: 4fr 8fr;
-    gap: 48px;
-    align-items: center;
-    padding: 44px;
-  }
-  .tile-melanoma .tile-media { margin: 0; padding: 0; }
-  .tile-melanoma .tile-media img {
-    border-radius: 14px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    padding: 12px;
-    background: #fff;
-  }
-  .tile-melanoma:hover .tile-media img { transform: none; }
-
   /* About: statement */
   .statement {
     max-width: 920px;
@@ -489,7 +419,6 @@
     .nav .wrap { max-width: none; }
     .nav-links { gap: 22px; }
     .tile { padding: 36px 32px 0; }
-    .tile-melanoma { padding: 36px 32px; }
   }
 
   @media (max-width: 960px) {
@@ -563,7 +492,7 @@
   .try-btn:active { transform: translateX(-50%) scale(0.98); }
   .tile:hover .tile-media .try-btn { transform: translateX(-50%); }
 
-  body:has(.viewer[open]) { overflow: hidden; }
+  body:has(dialog[open]) { overflow: hidden; }
 
   .viewer {
     width: min(1320px, 94vw);
@@ -661,23 +590,15 @@
     .split .window, .split.reverse .window { transform: none; }
     .split.reverse > :first-child { order: 0; }
     .bento { grid-template-columns: 1fr; }
-    .tile-rnaseq, .tile-drug, .tile-melanoma { grid-column: auto; }
-    .tile-melanoma { grid-template-columns: 1fr; gap: 32px; }
+    .tile-rnaseq, .tile-drug { grid-column: auto; }
     .specs { grid-template-columns: 1fr; gap: 40px; }
   }
 
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
-    .hero { padding: 64px 0 88px; }
-    .stage { margin-top: 56px; aspect-ratio: 1000 / 560; }
-    .stage .window { left: 12%; width: 76%; }
-    .stage .w-left { transform: translate(-30%, 12%) rotate(-5deg) scale(0.8); }
-    .stage .w-right { transform: translate(30%, 12%) rotate(5deg) scale(0.8); }
     .section { padding: 80px 0; }
     .copy { font-size: 17px; }
-    .feature-media { margin-top: 48px; }
     .tile { padding: 32px 24px 0; border-radius: 22px; }
-    .tile-melanoma { padding: 32px 24px; }
     .record { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
     .record-what { font-size: 19px; }
   }
@@ -686,7 +607,131 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
+
+  /* ---------- 3D STORY ---------- */
+  .story { position: relative; background: var(--bg-alt); margin-top: calc(-1 * var(--nav-h)); }
+  .stage3d { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .stage3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
+  .stage3d canvas.ready { opacity: 1; }
+  .bar-labels { position: absolute; inset: 0; opacity: 0; font-size: 14px; line-height: 1; white-space: nowrap; }
+  .bar-labels span { position: absolute; left: 0; top: 0; }
+  .bar-name { color: var(--ink); }
+  .bar-value { color: var(--ink-2); }
+
+  .nav .wrap { max-width: 1280px; padding: 0 48px; }
+
+  .act { position: relative; height: 200vh; pointer-events: none; scroll-margin-top: -80px; }
+  .act-hero { margin-top: -100vh; margin-top: -100svh; }
+  .act-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+  .act-pin .wrap { width: 100%; max-width: 1280px; padding: 0 48px; }
+  .act-text { max-width: 420px; }
+  .act-text > * { pointer-events: auto; }
+  .act-hero h1 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+  .act-hero .act-text { max-width: 560px; }
+  .act-hero h1 .muted { color: var(--ink-3); }
+  .act-hero .lede { margin: 24px 0 0; max-width: 26em; font-size: 19px; }
+  .act-hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
+  .act .headline { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+  .act .link-row { margin-top: 28px; }
+  .act-fallback { display: none; }
+
+  /* Without WebGL (or if the 3D library cannot load) each act becomes a normal section with its figure. */
+  .no-3d .stage3d, .no-3d .only-3d { display: none; }
+  .no-3d .act { height: auto; margin-top: 0; }
+  .no-3d .act-pin { position: static; height: auto; padding: 96px 0; }
+  .no-3d .act-text { max-width: 760px; }
+  .no-3d .act-fallback { display: block; width: 100%; height: auto; margin-top: 40px; border-radius: var(--radius-window); }
+
+  @media (max-width: 834px) {
+    .nav .wrap { padding: 0 22px; }
+    .act-pin { align-items: flex-end; }
+    .act-pin .wrap { padding: 0 22px 36px; }
+    .act-text, .act-hero .act-text { max-width: 520px; }
+    .act .copy, .act-hero .lede { font-size: 17px; margin-top: 14px; }
+    .act .link-row, .act-hero .cta { margin-top: 20px; }
+    .bar-labels { font-size: 11px; }
+  }
+
+  /* ---------- OUTLINE THE LESION ---------- */
+  .lesion-tool { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+  .tool-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .tool-head label { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .tool-count, .lesion-tool p { color: var(--ink-2); }
+  .lesion-tool input { display: block; width: 100%; height: 32px; margin: 4px 0 8px; cursor: pointer; }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lesion-tool button { border: 0; font-family: inherit; cursor: pointer; }
+  .lesion-tool button:disabled { background: #e8e8ed; color: var(--ink-2); cursor: default; }
+  .tool-result { min-height: 5.6em; margin-top: 12px; }
+  .tool-result strong { color: var(--ink); font-weight: 600; }
+  .tool-result small { display: block; font-size: 13px; }
+  .tool-legend { display: block; }
+  .key { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
+  .key-missed { background: #1f62cc; }
+  .key-extra { background: #d23a32; margin-left: 12px; }
+
+  /* ---------- QUICK VERSION ---------- */
+  .nav-quick { color: var(--ink); font-size: 13px; white-space: nowrap; }
+  .nav-links .menu-extra { display: none; }
+
+  .quick {
+    width: min(860px, 94vw);
+    max-height: 94dvh;
+    margin: auto;
+    padding: 40px 44px;
+    border: 0;
+    border-radius: var(--radius-window);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-window);
+    overflow-y: auto;
+  }
+  .quick[open] { animation: viewer-in 0.45s var(--ease-out); }
+  .quick::backdrop { background: rgba(29, 29, 31, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .quick-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .quick-top .viewer-close { flex: none; }
+  .quick h2 { font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+  .quick-role { max-width: 34em; margin-top: 8px; color: var(--ink-2); }
+  .quick h3 { margin-top: 28px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .quick-projects { list-style: none; margin-top: 10px; }
+  .quick-projects li { display: grid; grid-template-columns: 13em 1fr auto; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .quick-projects h4 { font-size: 15px; font-weight: 600; line-height: inherit; }
+  .quick-projects p, .quick-facts dd { color: var(--ink-2); }
+  .quick-links { display: flex; gap: 16px; white-space: nowrap; }
+  .quick-facts { padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .quick-facts div { display: grid; grid-template-columns: 13em 1fr; gap: 4px 24px; padding: 3px 0; }
+  .quick-facts dt { font-weight: 600; }
+  .quick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 14px; }
+
+  @media (max-width: 960px) {
+    .nav-quick { display: none; }
+    .nav-links .menu-extra { display: block; }
+  }
+  @media (max-width: 834px) {
+    .lesion-tool .tool-result small { display: none; }
+    #mel-title { font-size: 26px; }
+    .lesion-tool { margin-top: 14px; padding-top: 12px; font-size: 14px; }
+    .tool-head label { font-size: 17px; }
+    .lesion-tool input { margin: 0 0 6px; }
+    .tool-result { min-height: 3em; margin-top: 8px; }
+    .quick { padding: 28px 22px; }
+    .quick h2 { font-size: 28px; }
+    .quick-projects li, .quick-facts div { grid-template-columns: 1fr; }
+  }
+  /* Short phones: the figures give way so the lesion stays visible; the quick version has them too. */
+  @media (max-width: 834px) and (max-height: 740px) {
+    html:not(.no-3d) #projects .copy { display: none; }
+  }
 </style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js"
+} }
+</script>
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="modulepreload" href="vendor/three/three.core.min.js">
+<link rel="modulepreload" href="js/scene.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/lesion-tool.js">
 </head>
 <body>
 
@@ -705,9 +750,11 @@
       <li><a href="#skills" data-i18n="nav.toolkit">Toolkit</a></li>
       <li><a href="#education" data-i18n="nav.education">Education</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="menu-extra"><a href="#quick" data-i18n="nav.quick">Quick version</a></li>
       <li class="menu-only"><a href="Marwan_El_Saabi_CV.pdf" data-cv class="btn" download data-i18n="cta.cv">Download CV</a></li>
     </ul>
     <div class="nav-actions">
+      <a class="nav-quick" href="#quick" data-i18n="nav.quick">Quick version</a>
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.group">
         <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
         <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
@@ -724,45 +771,67 @@
 
 <main id="top">
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="wrap">
-      <h1 data-i18n-html="hero.title"><span class="muted">From biology</span><br>to data.</h1>
-      <p class="lede" data-i18n="hero.lede">I analyse data with Python and SQL, from messy raw data to models and dashboards people can actually use. Currently a Machine Learning &amp; Genomics Intern at Gradiant.</p>
-      <div class="cta">
-        <a href="#projects" class="btn" data-i18n="hero.cta">See the work</a>
-        <a href="https://github.com/marwansaabi" class="chev-link" target="_blank" rel="noopener"><span data-i18n="hero.github">GitHub profile</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-      </div>
-
-      <div class="stage" aria-hidden="true">
-        <div class="window w-left chart"><img src="alzheimer_preview.jpg" alt="" width="1100" height="899"></div>
-        <div class="window w-right"><img src="drugdesigner_preview.jpg" alt="" width="1600" height="1000"></div>
-        <div class="window w-center"><img src="health_preview.png" alt="" width="1600" height="1000" fetchpriority="high"></div>
-      </div>
+  <!-- STORY: one set of 3D pieces rearranged on scroll -->
+  <div class="story" id="story">
+    <div class="stage3d" aria-hidden="true">
+      <canvas id="scene"></canvas>
+      <div class="bar-labels" id="bar-labels"></div>
     </div>
-  </header>
+    <header class="act act-hero">
+      <div class="act-pin"><div class="wrap"><div class="act-text">
+        <h1 data-i18n-html="hero.title"><span class="muted">Artificial intelligence</span> applied to health.</h1>
+        <p class="lede" data-i18n="s.hero">I use machine learning and data analysis on health problems: medical imaging, drugs, clinical trials and genomics. Currently a Machine Learning &amp; Genomics Intern at Gradiant.</p>
+        <div class="cta">
+          <a href="#projects" class="btn" data-i18n="hero.cta">See the work</a>
+          <a class="chev-link" href="https://github.com/marwansaabi" target="_blank" rel="noopener"><span data-i18n="hero.github">GitHub profile</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
+        </div>
+      </div></div></div>
+    </header>
 
-  <!-- FEATURE 1: CLINICAL TRIALS -->
-  <section class="section alt center" id="projects" aria-labelledby="clin-title">
-    <div class="wrap">
-      <h2 class="headline" id="clin-title" data-i18n-html="clin.title">Why do clinical trials fail? <span class="muted">Mostly for lack of patients, not safety.</span></h2>
-      <p class="copy" data-i18n-html="clin.copy">A SQL analysis of more than 600,000 studies from ClinicalTrials.gov: an ETL from the AACT PostgreSQL database into DuckDB, reusable views, data-quality fixes and 39,000 free-text stop reasons grouped into categories. <span class="num">38%</span> of failed trials that give a reason stopped because they could not recruit enough patients. Built with SQL, DuckDB, Python and Streamlit.</p>
-      <div class="link-row">
-        <a class="chev-link" href="https://marwan-clinical-trials.streamlit.app" target="_blank" rel="noopener" data-embed="clinical"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-        <a class="chev-link" href="https://github.com/marwansaabi/clinical-trials-analysis" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-      </div>
-      <figure class="feature-media">
-        <div class="window chart"><img src="clinical_preview.png" alt="Bar chart: low recruitment is the most common reason why clinical trials stop early (38%)" data-i18n-alt="clin.alt" width="1600" height="1000" loading="lazy"></div>
-      </figure>
-    </div>
-  </section>
+    <section class="act" id="projects" aria-labelledby="mel-title">
+      <div class="act-pin"><div class="wrap"><div class="act-text">
+        <h2 class="headline" id="mel-title" data-i18n-html="mel.title">Melanoma detection, without deep learning.</h2>
+        <p class="copy" data-i18n-html="s.mel"><span class="num">90.2%</span> accuracy and <span class="num">84%</span> melanoma sensitivity, on 51 images from ISIC 2018.</p>
+        <div class="lesion-tool only-3d" id="lesion-tool">
+          <div class="tool-head"><label for="threshold" data-i18n="tool.title">Now outline it yourself</label><span class="tool-count num"></span></div>
+          <p id="tool-help" data-i18n="tool.help">Move the slider until only the lesion rises.</p>
+          <input type="range" id="threshold" min="0" max="100" value="30" aria-describedby="tool-help">
+          <div class="tool-actions">
+            <button type="button" class="btn btn-small" data-compare disabled data-i18n="tool.compare">Compare with the expert</button>
+            <button type="button" class="btn btn-small btn-ghost" data-next data-i18n="tool.next">Another lesion</button>
+          </div>
+          <p class="tool-result" role="status"></p>
+        </div>
+        <div class="link-row"><a class="chev-link" href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-embed="melanoma"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a><a class="chev-link" href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a></div>
+        <img class="act-fallback" src="melanoma_preview.png" alt="" loading="lazy">
+      </div></div></div>
+    </section>
+
+    <section class="act" aria-labelledby="alz-title">
+      <div class="act-pin"><div class="wrap"><div class="act-text">
+        <h2 class="headline" id="alz-title" data-i18n-html="alzf.title">Alzheimer's drug classifier. <span class="muted">Tested on chemistry it had never seen.</span></h2>
+        <p class="copy" data-i18n-html="s.alz"><span class="num">0.92</span> AUROC under scaffold-split validation. <span class='only-3d'>The molecule is donepezil, an Alzheimer's drug from the ChEMBL data behind the model.</span></p>
+        <div class="link-row"><a class="chev-link" href="https://github.com/marwansaabi/ml-alzheimer-classifier" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a></div>
+        <img class="act-fallback" src="alzheimer_preview.jpg" alt="" loading="lazy">
+      </div></div></div>
+    </section>
+
+    <section class="act" aria-labelledby="clin-title">
+      <div class="act-pin"><div class="wrap"><div class="act-text">
+        <h2 class="headline" id="clin-title" data-i18n-html="clin.title">Why do clinical trials fail? <span class="muted">Mostly for lack of patients, not safety.</span></h2>
+        <p class="copy" data-i18n-html="s.clin"><span class="num">39,043</span> failed trials that give a reason, classified with SQL. <span class='only-3d'>Each piece is <span class="num">10</span> trials.</span></p>
+        <div class="link-row"><a class="chev-link" href="https://marwan-clinical-trials.streamlit.app" target="_blank" rel="noopener" data-embed="clinical"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a><a class="chev-link" href="https://github.com/marwansaabi/clinical-trials-analysis" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a></div>
+        <img class="act-fallback" src="clinical_preview.png" alt="" loading="lazy">
+      </div></div></div>
+    </section>
+  </div>
 
   <!-- FEATURE 2: HEALTH TRACKING -->
   <section class="section" aria-labelledby="health-title">
     <div class="wrap split reverse">
       <div>
         <h2 class="headline" id="health-title" data-i18n-html="health.title">Health tracking from three messy sources. <span class="muted">Checked against a synthetic person with known answers.</span></h2>
-        <p class="copy" data-i18n-html="health.copy">A pipeline that joins a MyFitnessPal food diary, a weight spreadsheet and a Zepp smartwatch export into one validated daily table in DuckDB, then models energy expenditure with a Kalman smoother and what drives sleep and recovery with regressions. My own data stays on my laptop, so the public version runs on a synthetic person in the same raw formats: the smoother lands within <span class="num">61</span> kcal a day of the true expenditure, against <span class="num">99</span> for a 28-day rolling average. Built with Python, SQL, DuckDB, statsmodels and Streamlit.</p>
+        <p class="copy" data-i18n-html="health.copy">A pipeline that joins a food diary, a weight log and smartwatch data, then estimates daily energy expenditure with a Kalman smoother: <span class="num">61</span> kcal off the true value, against <span class="num">99</span> for a rolling average. My own data stays on my laptop; the public version runs on a synthetic person.</p>
         <div class="link-row">
           <a class="chev-link" href="https://health-tracking-marwan.streamlit.app" target="_blank" rel="noopener" data-embed="health"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
           <a class="chev-link" href="https://github.com/marwansaabi/health-tracking" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
@@ -772,40 +841,14 @@
     </div>
   </section>
 
-  <!-- FEATURE 3: ALZHEIMER CLASSIFIER -->
-  <section class="section alt" aria-labelledby="alz-title">
-    <div class="wrap split">
-      <div>
-        <h2 class="headline" id="alz-title" data-i18n-html="alzf.title">Alzheimer's drug classifier. <span class="muted">Tested on chemistry it had never seen.</span></h2>
-        <p class="copy" data-i18n-html="alzf.copy">A virtual screening model on 4,310 curated ChEMBL molecules encoded as Morgan fingerprints. Four models compared; Random Forest reached <span class="num">0.92</span> AUROC under scaffold-split cross-validation, a stricter and more honest test than a random split, which inflates it to <span class="num">0.96</span>. Built with Python, scikit-learn, XGBoost and RDKit.</p>
-        <div class="link-row">
-          <a class="chev-link" href="https://github.com/marwansaabi/ml-alzheimer-classifier" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-        </div>
-      </div>
-      <div class="window chart"><img src="alzheimer_preview.jpg" alt="ROC curves comparing KNN, SVM, Random Forest and XGBoost under scaffold-split validation" data-i18n-alt="alz.alt" width="1100" height="899" loading="lazy"></div>
-    </div>
-  </section>
-
   <!-- MORE WORK: BENTO -->
   <section class="section tiles-alt" aria-labelledby="more-title">
     <div class="wrap">
       <div class="center">
-        <h2 class="headline" id="more-title" data-i18n-html="more.title">More work. <span class="muted">Computer vision, generative AI and genomics.</span></h2>
+        <h2 class="headline" id="more-title" data-i18n-html="more.title">More work. <span class="muted">Generative AI and genomics.</span></h2>
       </div>
 
       <div class="bento">
-        <article class="tile tile-melanoma">
-          <div>
-            <h3 data-i18n="mel.title">Melanoma detection, without deep learning.</h3>
-            <p data-i18n-html="mel.desc">Otsu, K-means and watershed segmentation selected by IoU, then 40 shape, colour and texture features and an SVM. <span class="num">90.2%</span> accuracy and <span class="num">84%</span> melanoma sensitivity on ISIC 2018.</p>
-            <div class="link-row">
-              <a class="chev-link" href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-embed="melanoma"><span data-i18n="link.live">Live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-              <a class="chev-link" href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener"><span data-i18n="link.code">Code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a>
-            </div>
-          </div>
-          <div class="tile-media"><img src="melanoma_preview.png" alt="Segmentation example: original lesion, ground truth mask and automatic segmentation" data-i18n-alt="mel.alt" width="1489" height="401" loading="lazy"></div>
-        </article>
-
         <article class="tile tile-drug">
           <h3 data-i18n="drugt.title">AI drug designer.</h3>
           <p data-i18n="drugt.desc">Gemini proposes candidate molecules as SMILES strings and RDKit rejects the chemically invalid ones before the rest are rendered in 3D.</p>
@@ -833,7 +876,7 @@
   <section class="section alt" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 class="visually-hidden" id="about-title" data-i18n="about.title">About</h2>
-      <p class="statement" data-i18n-html="about.statement"><strong>I trained as a biologist, but the part I always enjoyed most was the data.</strong> Biostatistics was my favourite subject, and my undergraduate thesis turned photographs of salamanders into a number that could be measured and compared, work that later became part of a peer-reviewed paper. <strong>That's what took me to the MSc in Bioinformatics,</strong> and to building projects well beyond biology.</p>
+      <p class="statement" data-i18n-html="about.statement"><strong>I trained as a biologist, but the part I always enjoyed most was the data.</strong> Biostatistics was my favourite subject, and my undergraduate thesis turned photographs of salamanders into a number that could be measured and compared, work that later became part of a peer-reviewed paper. <strong>That's what took me to the MSc in Bioinformatics,</strong> and to where the two meet: biology helps me understand where health data comes from, and machine learning helps me get something useful out of it.</p>
     </div>
   </section>
 
@@ -843,19 +886,19 @@
       <h2 class="headline" id="toolkit-title" data-i18n="toolkit.title">The toolkit.</h2>
       <div class="specs">
         <div>
-          <h3 data-i18n="toolkit.lang">Languages</h3>
+          <h3 data-i18n="toolkit.model">Machine learning and AI</h3>
           <dl>
-            <dt>Python</dt><dd>NumPy, Pandas, Scikit-learn, OpenCV, Matplotlib</dd>
-            <dt>SQL</dt><dd data-i18n="sk.sql">Relational modelling, ER design, querying</dd>
-            <dt>R / Bioconductor</dt><dd>Tidyverse, DESeq2, ggplot2</dd>
-            <dt>MATLAB</dt><dd data-i18n="sk.matlab">Neural networks, SVMs and image processing</dd>
+            <dt data-i18n="sk.mlname">Predictive models</dt><dd data-i18n="sk.ml">PyTorch, Scikit-learn, XGBoost, model benchmarking, cross-validation</dd>
+            <dt data-i18n="sk.genai">Generative AI</dt><dd data-i18n="sk.genaid">LLM APIs (Google Gemini), generation with rule-based validation</dd>
           </dl>
         </div>
         <div>
-          <h3 data-i18n="toolkit.model">Modelling</h3>
+          <h3 data-i18n="toolkit.lang">Languages</h3>
           <dl>
-            <dt>Machine learning</dt><dd data-i18n="sk.ml">XGBoost, model benchmarking, cross-validation</dd>
-            <dt data-i18n="sk.genai">Generative AI</dt><dd data-i18n="sk.genaid">LLM APIs (Google Gemini), generation with rule-based validation</dd>
+            <dt>Python</dt><dd>NumPy, Pandas, OpenCV, Matplotlib</dd>
+            <dt>SQL</dt><dd data-i18n="sk.sql">Relational modelling, ER design, querying</dd>
+            <dt>R / Bioconductor</dt><dd>Tidyverse, DESeq2, ggplot2</dd>
+            <dt>MATLAB</dt><dd data-i18n="sk.matlab">Neural networks, SVMs and image processing</dd>
           </dl>
         </div>
         <div>
@@ -927,7 +970,7 @@
   <section class="section center contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <h2 class="headline" id="contact-title" data-i18n="contact.title">Get in touch.</h2>
-      <p class="copy" data-i18n="contact.desc">Happy to talk about data, machine learning or any of these projects, in English, Spanish or Galician.</p>
+      <p class="copy" data-i18n="contact.desc">Happy to talk about AI in health, data or any of these projects, in English, Spanish or Galician.</p>
       <div class="contact-actions">
         <a href="mailto:marwansaabi@gmail.com" class="btn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
@@ -967,10 +1010,48 @@
   </div>
 </dialog>
 
+<dialog class="quick" id="quick-version" aria-labelledby="quick-title">
+  <div class="quick-top">
+    <div>
+      <h2 id="quick-title">Marwan El Saabi</h2>
+      <p class="quick-role" data-i18n-html="quick.role">AI applied to health. Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student in A Coruña.</p>
+    </div>
+    <button class="viewer-close" type="button" aria-label="Close" data-i18n-aria="viewer.close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg></button>
+  </div>
+  <h3 data-i18n="quick.projects">Three projects</h3>
+  <ul class="quick-projects">
+      <li>
+        <h4 data-i18n="quick.mel">Melanoma detection</h4>
+        <p data-i18n-html="quick.melr">Classical computer vision and an SVM: <span class="num">84%</span> melanoma sensitivity on 51 images.</p>
+        <div class="quick-links"><a href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-i18n="link.live">Live app</a><a href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
+      </li>
+      <li>
+        <h4 data-i18n="quick.alz">Alzheimer's drug classifier</h4>
+        <p data-i18n-html="quick.alzr"><span class="num">0.92</span> AUROC on families of molecules the model had never seen.</p>
+        <div class="quick-links"><a href="https://github.com/marwansaabi/ml-alzheimer-classifier" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
+      </li>
+      <li>
+        <h4 data-i18n="quick.clin">Why clinical trials fail</h4>
+        <p data-i18n-html="quick.clinr">SQL over more than 600,000 studies: <span class="num">38%</span> of failures with a stated reason were for lack of patients.</p>
+        <div class="quick-links"><a href="https://marwan-clinical-trials.streamlit.app" target="_blank" rel="noopener" data-i18n="link.live">Live app</a><a href="https://github.com/marwansaabi/clinical-trials-analysis" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
+      </li>
+  </ul>
+  <dl class="quick-facts">
+    <div><dt data-i18n="quick.tools">I work with</dt><dd>Python, PyTorch, Scikit-learn, XGBoost, SQL, R, Docker, Git</dd></div>
+    <div><dt data-i18n="quick.langs">Languages</dt><dd data-i18n="quick.langsr">Spanish and Galician (native), English (B2)</dd></div>
+  </dl>
+  <div class="quick-actions">
+    <a href="Marwan_El_Saabi_CV.pdf" data-cv class="btn" download data-i18n="cta.cv">Download CV</a>
+    <a href="mailto:marwansaabi@gmail.com" class="btn btn-ghost" data-i18n="contact.email">Email me</a>
+    <a href="https://www.linkedin.com/in/marwansaabi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/marwansaabi" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</dialog>
+
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 Marwan El Saabi González</span>
-    <span data-i18n="footer.tagline">Data analysis and machine learning. A Coruña, Spain.</span>
+    <span data-i18n="footer.tagline">AI and machine learning applied to health. A Coruña, Spain.</span>
   </div>
 </footer>
 
@@ -978,8 +1059,28 @@
 // Language switcher: English lives in the markup; ES/GL override it by key.
 const I18N = {
   es: {
-    "meta.title": "Marwan El Saabi - Análisis y ciencia de datos | Python, SQL",
-    "meta.description": "Portfolio de Marwan El Saabi, becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática: SQL, machine learning y datos de salud.",
+    "s.mel": "Exactitud del <span class=\"num\">90.2%</span> y sensibilidad para melanoma del <span class=\"num\">84%</span>, con 51 imágenes de ISIC 2018.",
+    "tool.title": "Ahora sepárala tú",
+    "tool.help": "Mueve el control hasta que solo se eleve la lesión.",
+    "tool.compare": "Comparar con el experto",
+    "tool.next": "Otra lesión",
+    "nav.quick": "Versión rápida",
+    "quick.role": "IA aplicada a la salud. Becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática en A Coruña.",
+    "quick.projects": "Tres proyectos",
+    "quick.mel": "Detección de melanoma",
+    "quick.melr": "Visión por computador clásica y un SVM: sensibilidad del <span class=\"num\">84%</span> para melanoma en 51 imágenes.",
+    "quick.alz": "Clasificador de fármacos para el Alzheimer",
+    "quick.alzr": "AUROC de <span class=\"num\">0.92</span> con familias de moléculas que el modelo nunca había visto.",
+    "quick.clin": "Por qué fracasan los ensayos clínicos",
+    "quick.clinr": "SQL sobre más de 600.000 estudios: el <span class=\"num\">38%</span> de los fracasos con motivo declarado fue por falta de pacientes.",
+    "quick.tools": "Trabajo con",
+    "quick.langs": "Idiomas",
+    "quick.langsr": "Español y gallego (nativos), inglés (B2)",
+    "s.hero": "Uso machine learning y análisis de datos en problemas de salud: imagen médica, fármacos, ensayos clínicos y genómica. Ahora mismo, becario de Machine Learning y Genómica en Gradiant.",
+    "s.alz": "AUROC de <span class=\"num\">0.92</span> validando por scaffold. <span class='only-3d'>La molécula es el donepezilo, un fármaco contra el Alzheimer que está en los datos de ChEMBL del modelo.</span>",
+    "s.clin": "<span class=\"num\">39.043</span> ensayos fracasados que dan un motivo, clasificados con SQL. <span class='only-3d'>Cada pieza son <span class=\"num\">10</span> ensayos.</span>",
+    "meta.title": "Marwan El Saabi - IA y machine learning aplicados a la salud",
+    "meta.description": "Portfolio de Marwan El Saabi, becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática: machine learning y análisis de datos aplicados a la salud.",
     "nav.work": "Proyectos",
     "nav.about": "Sobre mí",
     "nav.toolkit": "Herramientas",
@@ -988,8 +1089,7 @@ const I18N = {
     "nav.toggle": "Abrir o cerrar el menú",
     "lang.group": "Idioma",
     "cta.cv": "Descargar CV",
-    "hero.title": "<span class=\"muted\">De la biología</span><br>a los datos.",
-    "hero.lede": "Analizo datos con Python y SQL, desde datos en bruto y desordenados hasta modelos y cuadros de mando que se pueden usar de verdad. Ahora mismo, becario de Machine Learning y Genómica en Gradiant.",
+    "hero.title": "<span class=\"muted\">Inteligencia artificial</span> aplicada a la salud.",
     "hero.cta": "Ver proyectos",
     "hero.github": "Perfil de GitHub",
     "link.tryLive": "Probar la app",
@@ -999,12 +1099,9 @@ const I18N = {
     "drug.title": "Diseñador de fármacos con IA. <span class=\"muted\">Un LLM propone. RDKit valida.</span>",
     "drug.copy": "Gemini genera moléculas candidatas como cadenas SMILES, un motor de validación quimioinformática descarta las estructuras físicamente imposibles y las que superan el filtro se representan como modelos 3D optimizados. Hecho con Python, Streamlit, la API de Gemini y RDKit.",
     "drug.alt": "Resultados del diseñador de fármacos con IA: cinco moléculas generadas y validadas por RDKit, la primera en estructura 2D y modelo 3D",
-    "more.title": "Más proyectos. <span class=\"muted\">Visión por computador, IA generativa y genómica.</span>",
+    "more.title": "Más proyectos. <span class=\"muted\">IA generativa y genómica.</span>",
     "clin.title": "¿Por qué fracasan los ensayos clínicos? <span class=\"muted\">Sobre todo por falta de pacientes, no por seguridad.</span>",
-    "clin.copy": "Un análisis con SQL de más de 600.000 estudios de ClinicalTrials.gov: ETL desde la base de datos PostgreSQL de AACT a DuckDB, vistas reutilizables, limpieza de datos y 39.000 motivos de parada en texto libre agrupados en categorías. El <span class=\"num\">38%</span> de los ensayos fracasados que dan un motivo se paró por no conseguir suficientes pacientes. Hecho con SQL, DuckDB, Python y Streamlit.",
-    "clin.alt": "Gráfico de barras: la falta de pacientes es el motivo más frecuente por el que se paran los ensayos clínicos (38 %)",
     "alzf.title": "Clasificador de fármacos para el Alzheimer. <span class=\"muted\">Evaluado con química que nunca había visto.</span>",
-    "alzf.copy": "Un modelo de cribado virtual sobre 4.310 moléculas curadas de ChEMBL, codificadas con fingerprints de Morgan. Comparé cuatro modelos: Random Forest alcanzó un AUROC de <span class=\"num\">0.92</span> validando por scaffold, una prueba más exigente y honesta que el reparto aleatorio, que lo infla hasta <span class=\"num\">0.96</span>. Hecho con Python, scikit-learn, XGBoost y RDKit.",
     "drugt.title": "Diseñador de fármacos con IA.",
     "drugt.desc": "Gemini propone moléculas candidatas como cadenas SMILES y RDKit descarta las químicamente inválidas antes de mostrar el resto en 3D.",
     "rnaseq.title": "Panel de análisis de RNA-seq.",
@@ -1013,21 +1110,19 @@ const I18N = {
     "alz.title": "Clasificador de fármacos para el Alzheimer.",
     "alz.desc": "Cribado virtual sobre datos curados de IC50 de ChEMBL con fingerprints de Morgan. Random Forest lideró los cuatro modelos comparados, con un AUROC de <span class=\"num\">0.92</span> validando por scaffold, una prueba más exigente con familias químicas nuevas que el reparto aleatorio (0.96).",
     "health.title": "Seguimiento de salud a partir de tres fuentes desordenadas. <span class=\"muted\">Contrastado con una persona sintética cuyas respuestas se conocen.</span>",
-    "health.copy": "Un pipeline que une un diario de comidas de MyFitnessPal, una hoja de peso y la exportación de un reloj Zepp en una tabla diaria validada en DuckDB, y modela el gasto energético con un suavizador de Kalman y qué influye en el sueño y la recuperación con regresiones. Mis datos se quedan en mi portátil, así que la versión pública usa una persona sintética en los mismos formatos: el suavizador se queda a <span class=\"num\">61</span> kcal al día del gasto real, frente a <span class=\"num\">99</span> de una media móvil de 28 días. Hecho con Python, SQL, DuckDB, statsmodels y Streamlit.",
+    "health.copy": "Un pipeline que une un diario de comidas, un registro de peso y los datos de un reloj, y estima el gasto energético diario con un suavizador de Kalman: se queda a <span class=\"num\">61</span> kcal del valor real, frente a <span class=\"num\">99</span> de una media móvil. Mis datos se quedan en mi portátil; la versión pública usa una persona sintética.",
     "health.alt": "Panel de seguimiento de salud con la persona sintética: gasto, ingesta y tendencia del peso junto al peso real",
-    "alz.alt": "Curvas ROC que comparan KNN, SVM, Random Forest y XGBoost validando por scaffold",
     "mel.title": "Detección de melanoma, sin deep learning.",
-    "mel.desc": "Segmentación Otsu, K-means y watershed seleccionada por IoU, y después 40 características de forma, color y textura y un SVM. Exactitud del <span class=\"num\">90.2%</span> y sensibilidad para melanoma del <span class=\"num\">84%</span> en ISIC 2018.",
-    "mel.alt": "Ejemplo de segmentación: lesión original, máscara de referencia y segmentación automática",
     "about.title": "Sobre mí",
-    "about.statement": "<strong>Me formé en biología, pero lo que siempre más disfruté fueron los datos.</strong> La bioestadística era mi asignatura favorita, y mi trabajo de fin de grado convirtió fotografías de salamandras en un número que se podía medir y comparar, un trabajo que después formó parte de un artículo revisado por pares. <strong>Eso es lo que me llevó al Máster en Bioinformática,</strong> y a desarrollar proyectos mucho más allá de la biología.",
+    "about.statement": "<strong>Me formé en biología, pero lo que siempre más disfruté fueron los datos.</strong> La bioestadística era mi asignatura favorita, y mi trabajo de fin de grado convirtió fotografías de salamandras en un número que se podía medir y comparar, un trabajo que después formó parte de un artículo revisado por pares. <strong>Eso es lo que me llevó al Máster en Bioinformática,</strong> y al punto donde se cruzan las dos cosas: la biología me ayuda a entender de dónde salen los datos de salud, y el machine learning, a sacar algo útil de ellos.",
     "toolkit.title": "Herramientas.",
     "toolkit.lang": "Lenguajes",
-    "toolkit.model": "Modelado",
+    "toolkit.model": "Machine learning e IA",
     "toolkit.tools": "Herramientas e infraestructura",
     "sk.sql": "Modelado relacional, diseño ER, consultas",
     "sk.matlab": "Redes neuronales, SVM y procesamiento de imágenes",
-    "sk.ml": "XGBoost, comparación de modelos, validación cruzada",
+    "sk.mlname": "Modelos predictivos",
+    "sk.ml": "PyTorch, Scikit-learn, XGBoost, comparación de modelos, validación cruzada",
     "sk.genai": "IA generativa",
     "sk.genaid": "APIs de LLM (Google Gemini), generación con validación basada en reglas",
     "sk.streamlit": "Aplicaciones de datos interactivas",
@@ -1050,9 +1145,9 @@ const I18N = {
     "edu.uvigo": "Universidade de Vigo",
     "edu.english": "Inglés B2 (CertAcles)",
     "contact.title": "Hablemos.",
-    "contact.desc": "Encantado de hablar de datos, machine learning o cualquiera de estos proyectos, en inglés, español o gallego.",
+    "contact.desc": "Encantado de hablar de IA en salud, datos o cualquiera de estos proyectos, en inglés, español o gallego.",
     "contact.email": "Escríbeme",
-    "footer.tagline": "Análisis de datos y machine learning. A Coruña, España.",
+    "footer.tagline": "IA y machine learning aplicados a la salud. A Coruña, España.",
     "viewer.try": "Pruébala aquí",
     "viewer.open": "Abrir en una pestaña nueva",
     "viewer.close": "Cerrar",
@@ -1064,8 +1159,28 @@ const I18N = {
     "viewer.melanoma": "Detección de melanoma"
   },
   gl: {
-    "meta.title": "Marwan El Saabi - Análise e ciencia de datos | Python, SQL",
-    "meta.description": "Portfolio de Marwan El Saabi, bolseiro de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática: SQL, machine learning e datos de saúde.",
+    "s.mel": "Exactitude do <span class=\"num\">90.2%</span> e sensibilidade para melanoma do <span class=\"num\">84%</span>, con 51 imaxes de ISIC 2018.",
+    "tool.title": "Agora sepáraa ti",
+    "tool.help": "Move o control ata que só se eleve a lesión.",
+    "tool.compare": "Comparar co experto",
+    "tool.next": "Outra lesión",
+    "nav.quick": "Versión rápida",
+    "quick.role": "IA aplicada á saúde. Becario de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática na Coruña.",
+    "quick.projects": "Tres proxectos",
+    "quick.mel": "Detección de melanoma",
+    "quick.melr": "Visión por computador clásica e un SVM: sensibilidade do <span class=\"num\">84%</span> para melanoma en 51 imaxes.",
+    "quick.alz": "Clasificador de fármacos para o Alzheimer",
+    "quick.alzr": "AUROC de <span class=\"num\">0.92</span> con familias de moléculas que o modelo nunca vira.",
+    "quick.clin": "Por que fracasan os ensaios clínicos",
+    "quick.clinr": "SQL sobre máis de 600.000 estudos: o <span class=\"num\">38%</span> dos fracasos con motivo declarado foi por falta de pacientes.",
+    "quick.tools": "Traballo con",
+    "quick.langs": "Idiomas",
+    "quick.langsr": "Español e galego (nativos), inglés (B2)",
+    "s.hero": "Uso machine learning e análise de datos en problemas de saúde: imaxe médica, fármacos, ensaios clínicos e xenómica. Agora mesmo, becario de Machine Learning e Xenómica en Gradiant.",
+    "s.alz": "AUROC de <span class=\"num\">0.92</span> validando por scaffold. <span class='only-3d'>A molécula é o donepezilo, un fármaco contra o Alzheimer que está nos datos de ChEMBL do modelo.</span>",
+    "s.clin": "<span class=\"num\">39.043</span> ensaios fracasados que dan un motivo, clasificados con SQL. <span class='only-3d'>Cada peza son <span class=\"num\">10</span> ensaios.</span>",
+    "meta.title": "Marwan El Saabi - IA e machine learning aplicados á saúde",
+    "meta.description": "Portfolio de Marwan El Saabi, becario de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática: machine learning e análise de datos aplicados á saúde.",
     "nav.work": "Proxectos",
     "nav.about": "Sobre min",
     "nav.toolkit": "Ferramentas",
@@ -1074,8 +1189,7 @@ const I18N = {
     "nav.toggle": "Abrir ou pechar o menú",
     "lang.group": "Idioma",
     "cta.cv": "Descargar CV",
-    "hero.title": "<span class=\"muted\">Da bioloxía</span><br>aos datos.",
-    "hero.lede": "Analizo datos con Python e SQL, dende datos en bruto e desordenados ata modelos e cadros de mando que se poden usar de verdade. Agora mesmo, bolseiro de Machine Learning e Xenómica en Gradiant.",
+    "hero.title": "<span class=\"muted\">Intelixencia artificial</span> aplicada á saúde.",
     "hero.cta": "Ver proxectos",
     "hero.github": "Perfil de GitHub",
     "link.tryLive": "Probar a app",
@@ -1085,12 +1199,9 @@ const I18N = {
     "drug.title": "Deseñador de fármacos con IA. <span class=\"muted\">Un LLM propón. RDKit valida.</span>",
     "drug.copy": "Gemini xera moléculas candidatas como cadeas SMILES, un motor de validación quimioinformática descarta as estruturas fisicamente imposibles e as que superan o filtro represéntanse como modelos 3D optimizados. Feito con Python, Streamlit, a API de Gemini e RDKit.",
     "drug.alt": "Resultados do deseñador de fármacos con IA: cinco moléculas xeradas e validadas por RDKit, a primeira en estrutura 2D e modelo 3D",
-    "more.title": "Máis proxectos. <span class=\"muted\">Visión por computador, IA xerativa e xenómica.</span>",
+    "more.title": "Máis proxectos. <span class=\"muted\">IA xerativa e xenómica.</span>",
     "clin.title": "Por que fracasan os ensaios clínicos? <span class=\"muted\">Sobre todo por falta de pacientes, non por seguridade.</span>",
-    "clin.copy": "Unha análise con SQL de máis de 600.000 estudos de ClinicalTrials.gov: ETL dende a base de datos PostgreSQL de AACT a DuckDB, vistas reutilizables, limpeza de datos e 39.000 motivos de parada en texto libre agrupados en categorías. O <span class=\"num\">38%</span> dos ensaios fracasados que dan un motivo parou por non conseguir abondo pacientes. Feito con SQL, DuckDB, Python e Streamlit.",
-    "clin.alt": "Gráfico de barras: a falta de pacientes é o motivo máis frecuente polo que se paran os ensaios clínicos (38 %)",
     "alzf.title": "Clasificador de fármacos para o Alzheimer. <span class=\"muted\">Avaliado con química que nunca vira.</span>",
-    "alzf.copy": "Un modelo de cribado virtual sobre 4.310 moléculas curadas de ChEMBL, codificadas con fingerprints de Morgan. Comparei catro modelos: Random Forest acadou un AUROC de <span class=\"num\">0.92</span> validando por scaffold, unha proba máis esixente e honesta que o reparto aleatorio, que o infla ata <span class=\"num\">0.96</span>. Feito con Python, scikit-learn, XGBoost e RDKit.",
     "drugt.title": "Deseñador de fármacos con IA.",
     "drugt.desc": "Gemini propón moléculas candidatas como cadeas SMILES e RDKit descarta as quimicamente inválidas antes de amosar o resto en 3D.",
     "rnaseq.title": "Panel de análise de RNA-seq.",
@@ -1099,21 +1210,19 @@ const I18N = {
     "alz.title": "Clasificador de fármacos para o Alzheimer.",
     "alz.desc": "Cribado virtual sobre datos curados de IC50 de ChEMBL con fingerprints de Morgan. Random Forest liderou os catro modelos comparados, cun AUROC de <span class=\"num\">0.92</span> validando por scaffold, unha proba máis esixente con familias químicas novas que o reparto aleatorio (0.96).",
     "health.title": "Seguimento de saúde a partir de tres fontes desordenadas. <span class=\"muted\">Contrastado cunha persoa sintética da que se coñecen as respostas.</span>",
-    "health.copy": "Un pipeline que xunta un diario de comidas de MyFitnessPal, unha folla de peso e a exportación dun reloxo Zepp nunha táboa diaria validada en DuckDB, e modela o gasto enerxético cun suavizador de Kalman e que inflúe no sono e na recuperación con regresións. Os meus datos quedan no meu portátil, así que a versión pública usa unha persoa sintética nos mesmos formatos: o suavizador queda a <span class=\"num\">61</span> kcal ao día do gasto real, fronte a <span class=\"num\">99</span> dunha media móbil de 28 días. Feito con Python, SQL, DuckDB, statsmodels e Streamlit.",
+    "health.copy": "Un pipeline que xunta un diario de comidas, un rexistro de peso e os datos dun reloxo, e estima o gasto enerxético diario cun suavizador de Kalman: queda a <span class=\"num\">61</span> kcal do valor real, fronte a <span class=\"num\">99</span> dunha media móbil. Os meus datos quedan no meu portátil; a versión pública usa unha persoa sintética.",
     "health.alt": "Panel de seguimento de saúde coa persoa sintética: gasto, inxestión e tendencia do peso xunto ao peso real",
-    "alz.alt": "Curvas ROC que comparan KNN, SVM, Random Forest e XGBoost validando por scaffold",
     "mel.title": "Detección de melanoma, sen deep learning.",
-    "mel.desc": "Segmentación Otsu, K-means e watershed seleccionada por IoU, e despois 40 características de forma, cor e textura e un SVM. Exactitude do <span class=\"num\">90.2%</span> e sensibilidade para melanoma do <span class=\"num\">84%</span> en ISIC 2018.",
-    "mel.alt": "Exemplo de segmentación: lesión orixinal, máscara de referencia e segmentación automática",
     "about.title": "Sobre min",
-    "about.statement": "<strong>Formeime en bioloxía, pero o que sempre máis me gustou foron os datos.</strong> A bioestatística era a miña materia favorita, e o meu traballo de fin de grao converteu fotografías de píntegas nun número que se podía medir e comparar, un traballo que despois formou parte dun artigo revisado por pares. <strong>Iso foi o que me levou ao Máster en Bioinformática,</strong> e a desenvolver proxectos moito máis alá da bioloxía.",
+    "about.statement": "<strong>Formeime en bioloxía, pero o que sempre máis me gustou foron os datos.</strong> A bioestatística era a miña materia favorita, e o meu traballo de fin de grao converteu fotografías de píntegas nun número que se podía medir e comparar, un traballo que despois formou parte dun artigo revisado por pares. <strong>Iso foi o que me levou ao Máster en Bioinformática,</strong> e ao punto onde se cruzan as dúas cousas: a bioloxía axúdame a entender de onde saen os datos de saúde, e o machine learning, a sacar algo útil deles.",
     "toolkit.title": "Ferramentas.",
     "toolkit.lang": "Linguaxes",
-    "toolkit.model": "Modelado",
+    "toolkit.model": "Machine learning e IA",
     "toolkit.tools": "Ferramentas e infraestrutura",
     "sk.sql": "Modelado relacional, deseño ER, consultas",
     "sk.matlab": "Redes neuronais, SVM e procesamento de imaxes",
-    "sk.ml": "XGBoost, comparación de modelos, validación cruzada",
+    "sk.mlname": "Modelos predictivos",
+    "sk.ml": "PyTorch, Scikit-learn, XGBoost, comparación de modelos, validación cruzada",
     "sk.genai": "IA xerativa",
     "sk.genaid": "APIs de LLM (Google Gemini), xeración con validación baseada en regras",
     "sk.streamlit": "Aplicacións de datos interactivas",
@@ -1124,7 +1233,7 @@ const I18N = {
     "edu.y1": "<span class=\"num\">2025-2027</span><br>En curso",
     "edu.title": "Experiencia, formación e investigación.",
     "edu.y0": "<span class=\"num\">2026</span><br>Prácticas, en curso",
-    "exp.gradiant": "Bolseiro de Machine Learning e Xenómica",
+    "exp.gradiant": "Becario de Machine Learning e Xenómica",
     "exp.gradiantwhere": "Gradiant, A Coruña (híbrido)",
     "exp.gradiantdesc": "Investigación aplicada en modelos fundacionais de IA para datos xenómicos.",
     "edu.y3": "<span class=\"num\">2026</span><br>Publicación",
@@ -1136,9 +1245,9 @@ const I18N = {
     "edu.uvigo": "Universidade de Vigo",
     "edu.english": "Inglés B2 (CertAcles)",
     "contact.title": "Falemos.",
-    "contact.desc": "Encantado de falar de datos, machine learning ou calquera destes proxectos, en inglés, español ou galego.",
+    "contact.desc": "Encantado de falar de IA en saúde, datos ou calquera destes proxectos, en inglés, español ou galego.",
     "contact.email": "Escríbeme",
-    "footer.tagline": "Análise de datos e machine learning. A Coruña, España.",
+    "footer.tagline": "IA e machine learning aplicados á saúde. A Coruña, España.",
     "viewer.try": "Próbaa aquí",
     "viewer.open": "Abrir nunha pestana nova",
     "viewer.close": "Pechar",
@@ -1150,6 +1259,63 @@ const I18N = {
     "viewer.melanoma": "Detección de melanoma"
   }
 };
+
+const REASON_LABELS = {
+  "Low recruitment / feasibility": {
+    "en": "Low recruitment",
+    "es": "Falta de pacientes",
+    "gl": "Falta de pacientes"
+  },
+  "Sponsor / business decision": {
+    "en": "Sponsor decision",
+    "es": "Decisión del promotor",
+    "gl": "Decisión do promotor"
+  },
+  "Funding": {
+    "en": "Funding",
+    "es": "Financiación",
+    "gl": "Financiamento"
+  },
+  "Investigator / logistics": {
+    "en": "Logistics",
+    "es": "Logística",
+    "gl": "Loxística"
+  },
+  "COVID-19": {
+    "en": "COVID-19",
+    "es": "COVID-19",
+    "gl": "COVID-19"
+  },
+  "Efficacy / futility": {
+    "en": "Lack of efficacy",
+    "es": "Falta de eficacia",
+    "gl": "Falta de eficacia"
+  },
+  "Safety": {
+    "en": "Safety",
+    "es": "Seguridad",
+    "gl": "Seguridade"
+  },
+  "Regulatory / ethics": {
+    "en": "Regulatory, ethics",
+    "es": "Regulación y ética",
+    "gl": "Regulación e ética"
+  },
+  "Never started": {
+    "en": "Never started",
+    "es": "No llegó a empezar",
+    "gl": "Non chegou a comezar"
+  },
+  "Other": {
+    "en": "Other",
+    "es": "Otros",
+    "gl": "Outros"
+  }
+};
+
+function labelBars() {
+  document.querySelectorAll('[data-reason]').forEach(el => { el.textContent = REASON_LABELS[el.dataset.reason][currentLang]; });
+}
 
 const SUPPORTED_LANGS = ['en', 'es', 'gl'];
 const metaDescription = document.querySelector('meta[name="description"]');
@@ -1191,6 +1357,9 @@ function setLanguage(lang) {
   const dict = I18N[lang] || {};
   const t = key => dict[key] ?? i18nSource[key];
   i18nBindings.forEach(([el, kind, key]) => writeI18n(el, kind, t(key)));
+  labelBars();
+  document.documentElement.lang = lang;
+  document.dispatchEvent(new Event('languagechange'));
   document.title = t('meta.title');
   metaDescription.content = t('meta.description');
   document.documentElement.lang = lang;
@@ -1265,6 +1434,23 @@ document.querySelectorAll('[data-embed]').forEach(link => {
   });
 });
 
+// Quick version: a one-page summary with its own link (#quick), so it can be shared.
+const quick = document.getElementById('quick-version');
+
+function syncQuick() {
+  const wanted = location.hash === '#quick';
+  if (wanted && !quick.open) quick.showModal();
+  if (!wanted && quick.open) quick.close();
+}
+
+addEventListener('hashchange', syncQuick);
+quick.addEventListener('close', () => {
+  if (location.hash === '#quick') history.replaceState(null, '', location.pathname + location.search);
+});
+quick.querySelector('.viewer-close').addEventListener('click', () => quick.close());
+quick.addEventListener('click', e => { if (e.target === quick) quick.close(); });
+syncQuick();
+
 // Mobile menu
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.getElementById('nav-menu');
@@ -1279,6 +1465,24 @@ navToggle.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-e
 navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+</script>
+
+<script type="module">
+  try {
+    const { startScene } = await import('./js/scene.js');
+    const { startLesionTool } = await import('./js/lesion-tool.js');
+    const scene = startScene({
+      canvas: document.getElementById('scene'),
+      story: document.getElementById('story'),
+      sections: document.querySelectorAll('.act'),
+      labels: document.getElementById('bar-labels')
+    });
+    labelBars();
+    startLesionTool(document.getElementById('lesion-tool'), scene);
+  } catch (error) {
+    console.error(error);
+    document.documentElement.classList.add('no-3d');
+  }
 </script>
 
 </body>
