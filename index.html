@@ -492,7 +492,7 @@
   .try-btn:active { transform: translateX(-50%) scale(0.98); }
   .tile:hover .tile-media .try-btn { transform: translateX(-50%); }
 
-  body:has(.viewer[open]) { overflow: hidden; }
+  body:has(dialog[open]) { overflow: hidden; }
 
   .viewer {
     width: min(1320px, 94vw);
@@ -651,6 +651,76 @@
     .act .link-row, .act-hero .cta { margin-top: 20px; }
     .bar-labels { font-size: 11px; }
   }
+
+  /* ---------- OUTLINE THE LESION ---------- */
+  .lesion-tool { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+  .tool-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .tool-head label { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .tool-count, .lesion-tool p { color: var(--ink-2); }
+  .lesion-tool input { display: block; width: 100%; height: 32px; margin: 4px 0 8px; cursor: pointer; }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lesion-tool button { border: 0; font-family: inherit; cursor: pointer; }
+  .lesion-tool button:disabled { background: #e8e8ed; color: var(--ink-2); cursor: default; }
+  .tool-result { min-height: 5.6em; margin-top: 12px; }
+  .tool-result strong { color: var(--ink); font-weight: 600; }
+  .tool-result small { display: block; font-size: 13px; }
+  .tool-legend { display: block; }
+  .key { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
+  .key-missed { background: #1f62cc; }
+  .key-extra { background: #d23a32; margin-left: 12px; }
+
+  /* ---------- QUICK VERSION ---------- */
+  .nav-quick { color: var(--ink); font-size: 13px; white-space: nowrap; }
+  .nav-links .menu-extra { display: none; }
+
+  .quick {
+    width: min(860px, 94vw);
+    max-height: 94dvh;
+    margin: auto;
+    padding: 40px 44px;
+    border: 0;
+    border-radius: var(--radius-window);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: var(--shadow-window);
+    overflow-y: auto;
+  }
+  .quick[open] { animation: viewer-in 0.45s var(--ease-out); }
+  .quick::backdrop { background: rgba(29, 29, 31, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .quick-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .quick-top .viewer-close { flex: none; }
+  .quick h2 { font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+  .quick-role { max-width: 34em; margin-top: 8px; color: var(--ink-2); }
+  .quick h3 { margin-top: 28px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .quick-projects { list-style: none; margin-top: 10px; }
+  .quick-projects li { display: grid; grid-template-columns: 13em 1fr auto; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .quick-projects h4 { font-size: 15px; font-weight: 600; line-height: inherit; }
+  .quick-projects p, .quick-facts dd { color: var(--ink-2); }
+  .quick-links { display: flex; gap: 16px; white-space: nowrap; }
+  .quick-facts { padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .quick-facts div { display: grid; grid-template-columns: 13em 1fr; gap: 4px 24px; padding: 3px 0; }
+  .quick-facts dt { font-weight: 600; }
+  .quick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 14px; }
+
+  @media (max-width: 960px) {
+    .nav-quick { display: none; }
+    .nav-links .menu-extra { display: block; }
+  }
+  @media (max-width: 834px) {
+    .lesion-tool .tool-result small { display: none; }
+    #mel-title { font-size: 26px; }
+    .lesion-tool { margin-top: 14px; padding-top: 12px; font-size: 14px; }
+    .tool-head label { font-size: 17px; }
+    .lesion-tool input { margin: 0 0 6px; }
+    .tool-result { min-height: 3em; margin-top: 8px; }
+    .quick { padding: 28px 22px; }
+    .quick h2 { font-size: 28px; }
+    .quick-projects li, .quick-facts div { grid-template-columns: 1fr; }
+  }
+  /* Short phones: the figures give way so the lesion stays visible; the quick version has them too. */
+  @media (max-width: 834px) and (max-height: 740px) {
+    html:not(.no-3d) #projects .copy { display: none; }
+  }
 </style>
 <script type="importmap">
 { "imports": {
@@ -661,6 +731,7 @@
 <link rel="modulepreload" href="vendor/three/three.core.min.js">
 <link rel="modulepreload" href="js/scene.js">
 <link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/lesion-tool.js">
 </head>
 <body>
 
@@ -679,9 +750,11 @@
       <li><a href="#skills" data-i18n="nav.toolkit">Toolkit</a></li>
       <li><a href="#education" data-i18n="nav.education">Education</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="menu-extra"><a href="#quick" data-i18n="nav.quick">Quick version</a></li>
       <li class="menu-only"><a href="Marwan_El_Saabi_CV.pdf" data-cv class="btn" download data-i18n="cta.cv">Download CV</a></li>
     </ul>
     <div class="nav-actions">
+      <a class="nav-quick" href="#quick" data-i18n="nav.quick">Quick version</a>
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.group">
         <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
         <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
@@ -718,7 +791,17 @@
     <section class="act" id="projects" aria-labelledby="mel-title">
       <div class="act-pin"><div class="wrap"><div class="act-text">
         <h2 class="headline" id="mel-title" data-i18n-html="mel.title">Melanoma detection, without deep learning.</h2>
-        <p class="copy" data-i18n-html="s.mel"><span class="num">90.2%</span> accuracy and <span class="num">84%</span> melanoma sensitivity on ISIC 2018. <span class='only-3d'>The raised pieces are the lesion as the algorithm outlined it.</span></p>
+        <p class="copy" data-i18n-html="s.mel"><span class="num">90.2%</span> accuracy and <span class="num">84%</span> melanoma sensitivity, on 51 images from ISIC 2018.</p>
+        <div class="lesion-tool only-3d" id="lesion-tool">
+          <div class="tool-head"><label for="threshold" data-i18n="tool.title">Now outline it yourself</label><span class="tool-count num"></span></div>
+          <p id="tool-help" data-i18n="tool.help">Move the slider until only the lesion rises.</p>
+          <input type="range" id="threshold" min="0" max="100" value="30" aria-describedby="tool-help">
+          <div class="tool-actions">
+            <button type="button" class="btn btn-small" data-compare disabled data-i18n="tool.compare">Compare with the expert</button>
+            <button type="button" class="btn btn-small btn-ghost" data-next data-i18n="tool.next">Another lesion</button>
+          </div>
+          <p class="tool-result" role="status"></p>
+        </div>
         <div class="link-row"><a class="chev-link" href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-embed="melanoma"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a><a class="chev-link" href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a></div>
         <img class="act-fallback" src="melanoma_preview.png" alt="" loading="lazy">
       </div></div></div>
@@ -927,6 +1010,44 @@
   </div>
 </dialog>
 
+<dialog class="quick" id="quick-version" aria-labelledby="quick-title">
+  <div class="quick-top">
+    <div>
+      <h2 id="quick-title">Marwan El Saabi</h2>
+      <p class="quick-role" data-i18n-html="quick.role">AI applied to health. Machine Learning &amp; Genomics Intern at Gradiant and MSc Bioinformatics student in A Coruña.</p>
+    </div>
+    <button class="viewer-close" type="button" aria-label="Close" data-i18n-aria="viewer.close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg></button>
+  </div>
+  <h3 data-i18n="quick.projects">Three projects</h3>
+  <ul class="quick-projects">
+      <li>
+        <h4 data-i18n="quick.mel">Melanoma detection</h4>
+        <p data-i18n-html="quick.melr">Classical computer vision and an SVM: <span class="num">84%</span> melanoma sensitivity on 51 images.</p>
+        <div class="quick-links"><a href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-i18n="link.live">Live app</a><a href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
+      </li>
+      <li>
+        <h4 data-i18n="quick.alz">Alzheimer's drug classifier</h4>
+        <p data-i18n-html="quick.alzr"><span class="num">0.92</span> AUROC on families of molecules the model had never seen.</p>
+        <div class="quick-links"><a href="https://github.com/marwansaabi/ml-alzheimer-classifier" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
+      </li>
+      <li>
+        <h4 data-i18n="quick.clin">Why clinical trials fail</h4>
+        <p data-i18n-html="quick.clinr">SQL over more than 600,000 studies: <span class="num">38%</span> of failures with a stated reason were for lack of patients.</p>
+        <div class="quick-links"><a href="https://marwan-clinical-trials.streamlit.app" target="_blank" rel="noopener" data-i18n="link.live">Live app</a><a href="https://github.com/marwansaabi/clinical-trials-analysis" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
+      </li>
+  </ul>
+  <dl class="quick-facts">
+    <div><dt data-i18n="quick.tools">I work with</dt><dd>Python, PyTorch, Scikit-learn, XGBoost, SQL, R, Docker, Git</dd></div>
+    <div><dt data-i18n="quick.langs">Languages</dt><dd data-i18n="quick.langsr">Spanish and Galician (native), English (B2)</dd></div>
+  </dl>
+  <div class="quick-actions">
+    <a href="Marwan_El_Saabi_CV.pdf" data-cv class="btn" download data-i18n="cta.cv">Download CV</a>
+    <a href="mailto:marwansaabi@gmail.com" class="btn btn-ghost" data-i18n="contact.email">Email me</a>
+    <a href="https://www.linkedin.com/in/marwansaabi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/marwansaabi" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</dialog>
+
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 Marwan El Saabi González</span>
@@ -938,9 +1059,25 @@
 // Language switcher: English lives in the markup; ES/GL override it by key.
 const I18N = {
   es: {
+    "s.mel": "Exactitud del <span class=\"num\">90.2%</span> y sensibilidad para melanoma del <span class=\"num\">84%</span>, con 51 imágenes de ISIC 2018.",
+    "tool.title": "Ahora sepárala tú",
+    "tool.help": "Mueve el control hasta que solo se eleve la lesión.",
+    "tool.compare": "Comparar con el experto",
+    "tool.next": "Otra lesión",
+    "nav.quick": "Versión rápida",
+    "quick.role": "IA aplicada a la salud. Becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática en A Coruña.",
+    "quick.projects": "Tres proyectos",
+    "quick.mel": "Detección de melanoma",
+    "quick.melr": "Visión por computador clásica y un SVM: sensibilidad del <span class=\"num\">84%</span> para melanoma en 51 imágenes.",
+    "quick.alz": "Clasificador de fármacos para el Alzheimer",
+    "quick.alzr": "AUROC de <span class=\"num\">0.92</span> con familias de moléculas que el modelo nunca había visto.",
+    "quick.clin": "Por qué fracasan los ensayos clínicos",
+    "quick.clinr": "SQL sobre más de 600.000 estudios: el <span class=\"num\">38%</span> de los fracasos con motivo declarado fue por falta de pacientes.",
+    "quick.tools": "Trabajo con",
+    "quick.langs": "Idiomas",
+    "quick.langsr": "Español y gallego (nativos), inglés (B2)",
     "s.hero": "Uso machine learning y análisis de datos en problemas de salud: imagen médica, fármacos, ensayos clínicos y genómica. Ahora mismo, becario de Machine Learning y Genómica en Gradiant.",
     "s.alz": "AUROC de <span class=\"num\">0.92</span> validando por scaffold. <span class='only-3d'>La molécula es el donepezilo, un fármaco contra el Alzheimer que está en los datos de ChEMBL del modelo.</span>",
-    "s.mel": "Exactitud del <span class=\"num\">90.2%</span> y sensibilidad para melanoma del <span class=\"num\">84%</span> en ISIC 2018. <span class='only-3d'>Las piezas elevadas son la lesión tal como la delimitó el algoritmo.</span>",
     "s.clin": "<span class=\"num\">39.043</span> ensayos fracasados que dan un motivo, clasificados con SQL. <span class='only-3d'>Cada pieza son <span class=\"num\">10</span> ensayos.</span>",
     "meta.title": "Marwan El Saabi - IA y machine learning aplicados a la salud",
     "meta.description": "Portfolio de Marwan El Saabi, becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática: machine learning y análisis de datos aplicados a la salud.",
@@ -1022,12 +1159,28 @@ const I18N = {
     "viewer.melanoma": "Detección de melanoma"
   },
   gl: {
-    "s.hero": "Uso machine learning e análise de datos en problemas de saúde: imaxe médica, fármacos, ensaios clínicos e xenómica. Agora mesmo, bolseiro de Machine Learning e Xenómica en Gradiant.",
+    "s.mel": "Exactitude do <span class=\"num\">90.2%</span> e sensibilidade para melanoma do <span class=\"num\">84%</span>, con 51 imaxes de ISIC 2018.",
+    "tool.title": "Agora sepáraa ti",
+    "tool.help": "Move o control ata que só se eleve a lesión.",
+    "tool.compare": "Comparar co experto",
+    "tool.next": "Outra lesión",
+    "nav.quick": "Versión rápida",
+    "quick.role": "IA aplicada á saúde. Becario de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática na Coruña.",
+    "quick.projects": "Tres proxectos",
+    "quick.mel": "Detección de melanoma",
+    "quick.melr": "Visión por computador clásica e un SVM: sensibilidade do <span class=\"num\">84%</span> para melanoma en 51 imaxes.",
+    "quick.alz": "Clasificador de fármacos para o Alzheimer",
+    "quick.alzr": "AUROC de <span class=\"num\">0.92</span> con familias de moléculas que o modelo nunca vira.",
+    "quick.clin": "Por que fracasan os ensaios clínicos",
+    "quick.clinr": "SQL sobre máis de 600.000 estudos: o <span class=\"num\">38%</span> dos fracasos con motivo declarado foi por falta de pacientes.",
+    "quick.tools": "Traballo con",
+    "quick.langs": "Idiomas",
+    "quick.langsr": "Español e galego (nativos), inglés (B2)",
+    "s.hero": "Uso machine learning e análise de datos en problemas de saúde: imaxe médica, fármacos, ensaios clínicos e xenómica. Agora mesmo, becario de Machine Learning e Xenómica en Gradiant.",
     "s.alz": "AUROC de <span class=\"num\">0.92</span> validando por scaffold. <span class='only-3d'>A molécula é o donepezilo, un fármaco contra o Alzheimer que está nos datos de ChEMBL do modelo.</span>",
-    "s.mel": "Exactitude do <span class=\"num\">90.2%</span> e sensibilidade para melanoma do <span class=\"num\">84%</span> en ISIC 2018. <span class='only-3d'>As pezas elevadas son a lesión tal como a delimitou o algoritmo.</span>",
     "s.clin": "<span class=\"num\">39.043</span> ensaios fracasados que dan un motivo, clasificados con SQL. <span class='only-3d'>Cada peza son <span class=\"num\">10</span> ensaios.</span>",
     "meta.title": "Marwan El Saabi - IA e machine learning aplicados á saúde",
-    "meta.description": "Portfolio de Marwan El Saabi, bolseiro de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática: machine learning e análise de datos aplicados á saúde.",
+    "meta.description": "Portfolio de Marwan El Saabi, becario de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática: machine learning e análise de datos aplicados á saúde.",
     "nav.work": "Proxectos",
     "nav.about": "Sobre min",
     "nav.toolkit": "Ferramentas",
@@ -1080,7 +1233,7 @@ const I18N = {
     "edu.y1": "<span class=\"num\">2025-2027</span><br>En curso",
     "edu.title": "Experiencia, formación e investigación.",
     "edu.y0": "<span class=\"num\">2026</span><br>Prácticas, en curso",
-    "exp.gradiant": "Bolseiro de Machine Learning e Xenómica",
+    "exp.gradiant": "Becario de Machine Learning e Xenómica",
     "exp.gradiantwhere": "Gradiant, A Coruña (híbrido)",
     "exp.gradiantdesc": "Investigación aplicada en modelos fundacionais de IA para datos xenómicos.",
     "edu.y3": "<span class=\"num\">2026</span><br>Publicación",
@@ -1205,6 +1358,8 @@ function setLanguage(lang) {
   const t = key => dict[key] ?? i18nSource[key];
   i18nBindings.forEach(([el, kind, key]) => writeI18n(el, kind, t(key)));
   labelBars();
+  document.documentElement.lang = lang;
+  document.dispatchEvent(new Event('languagechange'));
   document.title = t('meta.title');
   metaDescription.content = t('meta.description');
   document.documentElement.lang = lang;
@@ -1279,6 +1434,23 @@ document.querySelectorAll('[data-embed]').forEach(link => {
   });
 });
 
+// Quick version: a one-page summary with its own link (#quick), so it can be shared.
+const quick = document.getElementById('quick-version');
+
+function syncQuick() {
+  const wanted = location.hash === '#quick';
+  if (wanted && !quick.open) quick.showModal();
+  if (!wanted && quick.open) quick.close();
+}
+
+addEventListener('hashchange', syncQuick);
+quick.addEventListener('close', () => {
+  if (location.hash === '#quick') history.replaceState(null, '', location.pathname + location.search);
+});
+quick.querySelector('.viewer-close').addEventListener('click', () => quick.close());
+quick.addEventListener('click', e => { if (e.target === quick) quick.close(); });
+syncQuick();
+
 // Mobile menu
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.getElementById('nav-menu');
@@ -1298,13 +1470,15 @@ matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches
 <script type="module">
   try {
     const { startScene } = await import('./js/scene.js');
-    startScene({
+    const { startLesionTool } = await import('./js/lesion-tool.js');
+    const scene = startScene({
       canvas: document.getElementById('scene'),
       story: document.getElementById('story'),
       sections: document.querySelectorAll('.act'),
       labels: document.getElementById('bar-labels')
     });
     labelBars();
+    startLesionTool(document.getElementById('lesion-tool'), scene);
   } catch (error) {
     console.error(error);
     document.documentElement.classList.add('no-3d');

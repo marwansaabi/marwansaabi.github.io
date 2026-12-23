@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
 import { MOLECULE, LESION, REASONS } from './data.js';
+import { decodeLesion } from './lesion-tool.js';
 
 // One set of pieces is rearranged into every formation. The count comes from the
 // trials chart, where each piece stands for 10 trials (39,043 with a stated reason).
@@ -105,20 +106,34 @@ function molecule() {
   return out.sort((a, b) => a.p.x - b.p.x);
 }
 
+const RED = color('#d23a32');
+const CELL = 9 / LESION.w;
+// Pieces are numbered left to right, so the lesion flows in and out like the other formations.
+const cellOrder = Array.from({ length: LESION.w * LESION.h }, (_, i) => i).sort((a, b) => a % LESION.w - b % LESION.w);
+
+function cellColor(rgb, i, target) {
+  return target.setRGB(rgb[i * 3] / 255, rgb[i * 3 + 1] / 255, rgb[i * 3 + 2] / 255, THREE.SRGBColorSpace);
+}
+
+// How one cell looks once outlined. With the expert's outline, mistakes are colored.
+function cellState(own, i, outline, expert) {
+  const mine = outline[i], theirs = expert ? expert[i] : mine;
+  if (mine && !theirs) return { z: 1.5, s: CELL * 0.94, c: RED };
+  if (!mine && theirs) return { z: 0.6, s: CELL * 0.94, c: BLUE };
+  return mine ? { z: 1.5, s: CELL * 0.94, c: own } : { z: -0.35, s: CELL * 0.6, c: PALE };
+}
+
 function lesion() {
+  const { w, h } = LESION, { rgb, algorithm } = decodeLesion(LESION);
   const photo = [], mask = [];
-  const { w, h, rgb } = LESION;
-  const cell = 9 / w;
-  for (let i = 0; i < w * h; i++) {
-    const c = color(`#${rgb.slice(i * 6, i * 6 + 6)}`);
-    const x = (i % w - (w - 1) / 2) * cell;
-    const y = ((h - 1) / 2 - Math.floor(i / w)) * cell;
-    const inside = LESION.mask[i] === '1';
-    photo.push({ p: new THREE.Vector3(x, y, 0), s: cell * 0.94, c });
-    mask.push({ p: new THREE.Vector3(x, y, inside ? 1.5 : -0.35), s: cell * (inside ? 0.94 : 0.6), c: inside ? c : PALE });
+  for (const i of cellOrder) {
+    const c = cellColor(rgb, i, new THREE.Color());
+    const x = (i % w - (w - 1) / 2) * CELL, y = ((h - 1) / 2 - Math.floor(i / w)) * CELL;
+    const state = cellState(c, i, algorithm);
+    photo.push({ p: new THREE.Vector3(x, y, 0), s: CELL * 0.94, c });
+    mask.push({ p: new THREE.Vector3(x, y, state.z), s: state.s, c: state.c });
   }
-  const order = photo.map((_, i) => i).sort((a, b) => photo[a].p.x - photo[b].p.x);
-  return [order.map(i => photo[i]), order.map(i => mask[i])];
+  return [photo, mask];
 }
 
 const BAR = { high: 4, deep: 5, cell: 0.108, pitch: 0.7 };
@@ -337,6 +352,35 @@ export function startScene({ canvas, story, sections, labels }) {
     dirty = true;
   }
 
+  // The visitor's own outline: rewrites the lesion formations, easing towards the new state.
+  const [, PHOTO, MASK] = FORMATIONS;
+  const goal = { z: new Float32Array(cellOrder.length), size: new Float32Array(cellOrder.length), own: new Float32Array(cellOrder.length * 3), rgb: new Float32Array(cellOrder.length * 3) };
+  let settling = false, outlined = false, outlineShare = 0;
+  function showLesion(lesion, outline, expert) {
+    const own = new THREE.Color();
+    cellOrder.forEach((cell, i) => {
+      cellColor(lesion.rgb, cell, own).toArray(goal.own, i * 3);
+      const state = cellState(own, cell, outline, expert);
+      goal.z[i] = state.z;
+      goal.size[i] = state.s;
+      state.c.toArray(goal.rgb, i * 3);
+    });
+    settling = outlined = true;
+    request();
+  }
+  function settle(dt) {
+    const k = still.matches ? 1 : 1 - Math.exp(-dt * 12);
+    let left = 0;
+    const move = (array, i, to) => { const d = to - array[i]; array[i] += d * k; left = Math.max(left, Math.abs(d)); };
+    for (let i = 0; i < cellOrder.length; i++) {
+      move(MASK.pos, i * 3 + 2, goal.z[i]);
+      move(MASK.size, i, goal.size[i]);
+      for (let c = i * 3; c < i * 3 + 3; c++) { move(PHOTO.rgb, c, goal.own[c]); move(MASK.rgb, c, goal.rgb[c]); }
+    }
+    settling = left > 0.002;
+    dirty = true;
+  }
+
   const sectionPosition = () => clamp01(-story.getBoundingClientRect().top / (sections[0].offsetHeight * (sections.length - 0.5))) * (sections.length - 0.5);
 
   let current = null, spin = 0, last = 0, visible = true, dirty = true, frame = 0;
@@ -359,6 +403,12 @@ export function startScene({ canvas, story, sections, labels }) {
     if (Math.abs(target - current) < 0.0004) current = target;
 
     let f = formationAt(current);
+    // Once the visitor starts outlining, the outline shows from the start of the section.
+    const wanted = outlined && current >= 0.99 && current < 1.6 ? 1 : 0;
+    outlineShare += (wanted - outlineShare) * (still.matches ? 1 : 1 - Math.exp(-dt * 6));
+    if (Math.abs(wanted - outlineShare) < 0.001) outlineShare = wanted;
+    if (f < 2) f += (2 - f) * outlineShare;
+    if (settling) settle(dt);
     if (still.matches) f = Math.round(f);
     else {
       if (f < 1) spin += dt * 0.35;
@@ -399,4 +449,5 @@ export function startScene({ canvas, story, sections, labels }) {
   canvas.addEventListener('webglcontextlost', () => document.documentElement.classList.add('no-3d'));
   resize();
   request();
+  return { showLesion };
 }
