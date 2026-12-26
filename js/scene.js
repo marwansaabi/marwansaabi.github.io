@@ -124,12 +124,12 @@ function cellState(own, i, outline, expert) {
 }
 
 function lesion() {
-  const { w, h } = LESION, { rgb, algorithm } = decodeLesion(LESION);
+  const { w, h } = LESION, { rgb, unet } = decodeLesion(LESION);
   const photo = [], mask = [];
   for (const i of cellOrder) {
     const c = cellColor(rgb, i, new THREE.Color());
     const x = (i % w - (w - 1) / 2) * CELL, y = ((h - 1) / 2 - Math.floor(i / w)) * CELL;
-    const state = cellState(c, i, algorithm);
+    const state = cellState(c, i, unet);
     photo.push({ p: new THREE.Vector3(x, y, 0), s: CELL * 0.94, c });
     mask.push({ p: new THREE.Vector3(x, y, state.z), s: state.s, c: state.c });
   }

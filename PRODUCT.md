@@ -44,8 +44,8 @@ Two combined, user-confirmed differentiators:
 
 ## Evidence on Hand
 
-- Project metrics shown on cards are real results from Marwan's own work and must never be invented, rounded misleadingly, or replaced with placeholder numbers: e.g. Clinical Trials Analysis (38% of failed trials stopped for low recruitment), Melanoma Detection (0.735 mean IoU, 90.2% accuracy, 84% sensitivity, ISIC 2018).
-- Project preview images are real captures, not decoration: a live screenshot of each Streamlit app (health tracking, drug designer, RNA-seq dashboard) or a real methodology figure pulled from the project's own repo (the melanoma segmentation figure, from `figures/segmentation_example.png` in that repo). Treat them as evidence, not stock imagery, when replacing or regenerating them.
+- Project metrics shown on cards are real results from Marwan's own work and must never be invented, rounded misleadingly, or replaced with placeholder numbers: e.g. Clinical Trials Analysis (38% of failed trials stopped for low recruitment), Melanoma Detection (U-Net 0.83 mean IoU against 0.45 for the classical pipeline on 950 ISIC 2018 test images; CNN 0.80 ROC AUC on 920).
+- Project preview images are real captures, not decoration: a live screenshot of each Streamlit app (health tracking, drug designer, RNA-seq dashboard) or a real methodology figure pulled from the project's own repo (the melanoma outlines, made with the models and example images of that repo). Treat them as evidence, not stock imagery, when replacing or regenerating them.
 - No testimonials, employer references, press mentions, or third-party endorsements exist. Future work must not fabricate any.
 - CV (`Marwan_El_Saabi_CV.pdf`) is the authoritative, up-to-date resume; the site's claims should stay consistent with it.
 

@@ -150,11 +150,11 @@ Depth is used only for the screenshot windows: `0 32px 64px -24px rgba(29,29,31,
 
 `js/scene.js` (Three.js, vendored in `vendor/three`) moves one set of pieces between five formations: DNA helix, lesion photo, segmented lesion, donepezil, trials chart. `js/data.js` holds the real data behind them.
 
-- **Every formation is real.** Lesion pixels and mask come from the melanoma repo figure, donepezil is in the classifier's ChEMBL data, and each chart piece is 10 trials (39,043 in total, which sets the piece count). The helix is the only symbolic one.
+- **Every formation is real.** Lesion pixels come from the melanoma repo examples and the raised outline from its U-Net, donepezil is in the classifier's ChEMBL data, and each chart piece is 10 trials (39,043 in total, which sets the piece count). The helix is the only symbolic one.
 - **Spheres are health, cubes are technology and data.** The helix joins one strand of each.
 - **Colors:** graphite `#2b2d33`, silver `#b9c0ca`, pale `#d9dce2`, blue `#1f62cc`, red `#d23a32` for oxygen only.
 - **Motion follows the scroll.** Only the helix turns by itself.
-- **Outline tool** (Melanoma act): a slider sets a darkness threshold and the pieces rise or fall with it. After comparing with the expert's outline, blue (`#1f62cc`) marks what was missed and red (`#d23a32`) what was extra. The algorithm's outlines come from the project's detector, run without the expert's mask.
+- **Outline tool** (Melanoma act): a slider sets a darkness threshold and the pieces rise or fall with it. After comparing with the expert's outline, blue (`#1f62cc`) marks what was missed and red (`#d23a32`) what was extra. The score is shown next to those of the project's U-Net and classical pipeline, both run without the expert's mask.
 - **Quick version:** a one-page summary in a dialog, with its own link (`#quick`).
 - **Fallbacks:** without WebGL, `.no-3d` turns each act into a normal section with its repo figure and hides `.only-3d` text. With reduced motion, formations switch without animating.
 

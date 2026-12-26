@@ -1,5 +1,5 @@
 // "Outline it yourself": the visitor picks a darkness threshold, then compares the result
-// with an expert's outline and with the detector from the melanoma project.
+// with an expert's outline and with the two methods from the melanoma project.
 import { LESION } from './data.js';
 
 const { w: W, h: H } = LESION;
@@ -8,26 +8,26 @@ const CELLS = W * H;
 const TEXT = {
   en: {
     count: (n, of) => `Lesion ${n} of ${of}`,
-    you: 'You', algorithm: 'My algorithm',
-    win: 'You beat my algorithm.', lose: 'My algorithm wins this one.', tie: 'A tie.',
+    you: 'You', unet: 'Neural network', classical: 'Classical method',
+    win: 'You beat both of my methods.', half: 'You beat the classical method, not the neural network.', lose: 'Both of my methods beat you.', tie: 'A tie.',
     legend: '<i class="key key-missed"></i>Missed <i class="key key-extra"></i>Extra',
-    intro: 'Keep scrolling: the pieces that rise are my algorithm\'s outline.',
+    intro: 'Keep scrolling: the pieces that rise are the neural network\'s outline.',
     scale: 'Overlap with the expert\'s outline (IoU). 1 is a perfect match.'
   },
   es: {
     count: (n, of) => `Lesión ${n} de ${of}`,
-    you: 'Tú', algorithm: 'Mi algoritmo',
-    win: 'Has ganado a mi algoritmo.', lose: 'Esta la gana mi algoritmo.', tie: 'Empate.',
+    you: 'Tú', unet: 'Red neuronal', classical: 'Método clásico',
+    win: 'Has ganado a mis dos métodos.', half: 'Has ganado al método clásico, pero no a la red neuronal.', lose: 'Mis dos métodos te ganan.', tie: 'Empate.',
     legend: '<i class="key key-missed"></i>Te faltó <i class="key key-extra"></i>Te sobró',
-    intro: 'Sigue bajando: las piezas que se elevan son el contorno de mi algoritmo.',
+    intro: 'Sigue bajando: las piezas que se elevan son el contorno de la red neuronal.',
     scale: 'Coincidencia con el contorno del experto (IoU). 1 es coincidir del todo.'
   },
   gl: {
     count: (n, of) => `Lesión ${n} de ${of}`,
-    you: 'Ti', algorithm: 'O meu algoritmo',
-    win: 'Gañaches ao meu algoritmo.', lose: 'Esta gáñaa o meu algoritmo.', tie: 'Empate.',
+    you: 'Ti', unet: 'Rede neuronal', classical: 'Método clásico',
+    win: 'Gañaches aos meus dous métodos.', half: 'Gañaches ao método clásico, pero non á rede neuronal.', lose: 'Os meus dous métodos gáñanche.', tie: 'Empate.',
     legend: '<i class="key key-missed"></i>Faltouche <i class="key key-extra"></i>Sobrouche',
-    intro: 'Segue baixando: as pezas que se elevan son o contorno do meu algoritmo.',
+    intro: 'Segue baixando: as pezas que se elevan son o contorno da rede neuronal.',
     scale: 'Coincidencia co contorno do experto (IoU). 1 é coincidir de todo.'
   }
 };
@@ -38,7 +38,7 @@ const bits = b64 => { const b = bytes(b64); return Uint8Array.from({ length: CEL
 export function decodeLesion(raw) {
   const rgb = bytes(raw.rgb);
   const gray = Float32Array.from({ length: CELLS }, (_, i) => 0.299 * rgb[i * 3] + 0.587 * rgb[i * 3 + 1] + 0.114 * rgb[i * 3 + 2]);
-  return { rgb, gray, expert: bits(raw.expert), algorithm: bits(raw.algorithm) };
+  return { rgb, gray, expert: bits(raw.expert), classical: bits(raw.classical), unet: bits(raw.unet) };
 }
 
 export function iou(a, b) {
@@ -84,9 +84,9 @@ export function startLesionTool(root, scene) {
     compare.disabled = !mine;
     root.classList.toggle('compared', !!scores);
     if (!scores) { result.textContent = mine ? '' : t.intro; return; }
-    const [you, algorithm] = scores.map(s => s.toFixed(2));
-    const verdict = you === algorithm ? t.tie : you > algorithm ? t.win : t.lose;
-    result.innerHTML = `<strong>${verdict}</strong> <span class="num">${t.you} ${you}. ${t.algorithm} ${algorithm}.</span><span class="tool-legend">${t.legend}</span><small>${t.scale}</small>`;
+    const [you, unet, classical] = scores.map(s => s.toFixed(2));
+    const verdict = you === unet || you === classical ? t.tie : you > unet && you > classical ? t.win : you > classical ? t.half : t.lose;
+    result.innerHTML = `<strong>${verdict}</strong> <span class="num">${t.you} ${you}. ${t.unet} ${unet}. ${t.classical} ${classical}.</span><span class="tool-legend">${t.legend}</span><small>${t.scale}</small>`;
   }
 
   function update() {
@@ -99,7 +99,7 @@ export function startLesionTool(root, scene) {
 
   slider.addEventListener('input', update);
   compare.addEventListener('click', () => {
-    scores = [iou(mine, lesion.expert), iou(lesion.algorithm, lesion.expert)];
+    scores = [mine, lesion.unet, lesion.classical].map(m => iou(m, lesion.expert));
     scene.showLesion(lesion, mine, lesion.expert);
     render();
   });

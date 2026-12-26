@@ -790,8 +790,8 @@
 
     <section class="act" id="projects" aria-labelledby="mel-title">
       <div class="act-pin"><div class="wrap"><div class="act-text">
-        <h2 class="headline" id="mel-title" data-i18n-html="mel.title">Melanoma detection, without deep learning.</h2>
-        <p class="copy" data-i18n-html="s.mel"><span class="num">90.2%</span> accuracy and <span class="num">84%</span> melanoma sensitivity, on 51 images from ISIC 2018.</p>
+        <h2 class="headline" id="mel-title" data-i18n-html="mel.title">Melanoma detection, two ways.</h2>
+        <p class="copy" data-i18n-html="s.mel">A U-Net outlines the lesion with <span class="num">0.83</span> IoU on 950 unseen images. My classical method gets <span class="num">0.45</span>. Neither is ready for clinical use.</p>
         <div class="lesion-tool only-3d" id="lesion-tool">
           <div class="tool-head"><label for="threshold" data-i18n="tool.title">Now outline it yourself</label><span class="tool-count num"></span></div>
           <p id="tool-help" data-i18n="tool.help">Move the slider until only the lesion rises.</p>
@@ -803,7 +803,7 @@
           <p class="tool-result" role="status"></p>
         </div>
         <div class="link-row"><a class="chev-link" href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-embed="melanoma"><span data-i18n="link.tryLive">Try the live app</span> <svg aria-hidden="true"><use href="#chev"/></svg></a><a class="chev-link" href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener"><span data-i18n="link.viewCode">View the code</span> <svg aria-hidden="true"><use href="#chev"/></svg></a></div>
-        <img class="act-fallback" src="melanoma_preview.png" alt="" loading="lazy">
+        <img class="act-fallback" src="melanoma_preview.jpg" alt="" loading="lazy">
       </div></div></div>
     </section>
 
@@ -1022,7 +1022,7 @@
   <ul class="quick-projects">
       <li>
         <h4 data-i18n="quick.mel">Melanoma detection</h4>
-        <p data-i18n-html="quick.melr">Classical computer vision and an SVM: <span class="num">84%</span> melanoma sensitivity on 51 images.</p>
+        <p data-i18n-html="quick.melr">U-Net against classical computer vision: <span class="num">0.83</span> IoU on 950 unseen images, up from <span class="num">0.45</span>.</p>
         <div class="quick-links"><a href="https://marwan-melanoma-detection.streamlit.app" target="_blank" rel="noopener" data-i18n="link.live">Live app</a><a href="https://github.com/marwansaabi/melanoma-detection" target="_blank" rel="noopener" data-i18n="link.code">Code</a></div>
       </li>
       <li>
@@ -1059,7 +1059,7 @@
 // Language switcher: English lives in the markup; ES/GL override it by key.
 const I18N = {
   es: {
-    "s.mel": "Exactitud del <span class=\"num\">90.2%</span> y sensibilidad para melanoma del <span class=\"num\">84%</span>, con 51 imágenes de ISIC 2018.",
+    "s.mel": "Una U-Net separa la lesión con un IoU de <span class=\"num\">0.83</span> en 950 imágenes nuevas. Mi método clásico, <span class=\"num\">0.45</span>. Ninguno está listo para uso clínico.",
     "tool.title": "Ahora sepárala tú",
     "tool.help": "Mueve el control hasta que solo se eleve la lesión.",
     "tool.compare": "Comparar con el experto",
@@ -1068,7 +1068,7 @@ const I18N = {
     "quick.role": "IA aplicada a la salud. Becario de Machine Learning y Genómica en Gradiant y estudiante del Máster en Bioinformática en A Coruña.",
     "quick.projects": "Tres proyectos",
     "quick.mel": "Detección de melanoma",
-    "quick.melr": "Visión por computador clásica y un SVM: sensibilidad del <span class=\"num\">84%</span> para melanoma en 51 imágenes.",
+    "quick.melr": "U-Net contra visión por computador clásica: IoU de <span class=\"num\">0.83</span> en 950 imágenes nuevas, frente a <span class=\"num\">0.45</span>.",
     "quick.alz": "Clasificador de fármacos para el Alzheimer",
     "quick.alzr": "AUROC de <span class=\"num\">0.92</span> con familias de moléculas que el modelo nunca había visto.",
     "quick.clin": "Por qué fracasan los ensayos clínicos",
@@ -1112,7 +1112,7 @@ const I18N = {
     "health.title": "Seguimiento de salud a partir de tres fuentes desordenadas. <span class=\"muted\">Contrastado con una persona sintética cuyas respuestas se conocen.</span>",
     "health.copy": "Un pipeline que une un diario de comidas, un registro de peso y los datos de un reloj, y estima el gasto energético diario con un suavizador de Kalman: se queda a <span class=\"num\">61</span> kcal del valor real, frente a <span class=\"num\">99</span> de una media móvil. Mis datos se quedan en mi portátil; la versión pública usa una persona sintética.",
     "health.alt": "Panel de seguimiento de salud con la persona sintética: gasto, ingesta y tendencia del peso junto al peso real",
-    "mel.title": "Detección de melanoma, sin deep learning.",
+    "mel.title": "Detección de melanoma, de dos formas.",
     "about.title": "Sobre mí",
     "about.statement": "<strong>Me formé en biología, pero lo que siempre más disfruté fueron los datos.</strong> La bioestadística era mi asignatura favorita, y mi trabajo de fin de grado convirtió fotografías de salamandras en un número que se podía medir y comparar, un trabajo que después formó parte de un artículo revisado por pares. <strong>Eso es lo que me llevó al Máster en Bioinformática,</strong> y al punto donde se cruzan las dos cosas: la biología me ayuda a entender de dónde salen los datos de salud, y el machine learning, a sacar algo útil de ellos.",
     "toolkit.title": "Herramientas.",
@@ -1159,7 +1159,7 @@ const I18N = {
     "viewer.melanoma": "Detección de melanoma"
   },
   gl: {
-    "s.mel": "Exactitude do <span class=\"num\">90.2%</span> e sensibilidade para melanoma do <span class=\"num\">84%</span>, con 51 imaxes de ISIC 2018.",
+    "s.mel": "Unha U-Net separa a lesión cun IoU de <span class=\"num\">0.83</span> en 950 imaxes novas. O meu método clásico, <span class=\"num\">0.45</span>. Ningún está listo para uso clínico.",
     "tool.title": "Agora sepáraa ti",
     "tool.help": "Move o control ata que só se eleve a lesión.",
     "tool.compare": "Comparar co experto",
@@ -1168,7 +1168,7 @@ const I18N = {
     "quick.role": "IA aplicada á saúde. Becario de Machine Learning e Xenómica en Gradiant e estudante do Mestrado en Bioinformática na Coruña.",
     "quick.projects": "Tres proxectos",
     "quick.mel": "Detección de melanoma",
-    "quick.melr": "Visión por computador clásica e un SVM: sensibilidade do <span class=\"num\">84%</span> para melanoma en 51 imaxes.",
+    "quick.melr": "U-Net contra visión por computador clásica: IoU de <span class=\"num\">0.83</span> en 950 imaxes novas, fronte a <span class=\"num\">0.45</span>.",
     "quick.alz": "Clasificador de fármacos para o Alzheimer",
     "quick.alzr": "AUROC de <span class=\"num\">0.92</span> con familias de moléculas que o modelo nunca vira.",
     "quick.clin": "Por que fracasan os ensaios clínicos",
@@ -1212,7 +1212,7 @@ const I18N = {
     "health.title": "Seguimento de saúde a partir de tres fontes desordenadas. <span class=\"muted\">Contrastado cunha persoa sintética da que se coñecen as respostas.</span>",
     "health.copy": "Un pipeline que xunta un diario de comidas, un rexistro de peso e os datos dun reloxo, e estima o gasto enerxético diario cun suavizador de Kalman: queda a <span class=\"num\">61</span> kcal do valor real, fronte a <span class=\"num\">99</span> dunha media móbil. Os meus datos quedan no meu portátil; a versión pública usa unha persoa sintética.",
     "health.alt": "Panel de seguimento de saúde coa persoa sintética: gasto, inxestión e tendencia do peso xunto ao peso real",
-    "mel.title": "Detección de melanoma, sen deep learning.",
+    "mel.title": "Detección de melanoma, de dúas formas.",
     "about.title": "Sobre min",
     "about.statement": "<strong>Formeime en bioloxía, pero o que sempre máis me gustou foron os datos.</strong> A bioestatística era a miña materia favorita, e o meu traballo de fin de grao converteu fotografías de píntegas nun número que se podía medir e comparar, un traballo que despois formou parte dun artigo revisado por pares. <strong>Iso foi o que me levou ao Máster en Bioinformática,</strong> e ao punto onde se cruzan as dúas cousas: a bioloxía axúdame a entender de onde saen os datos de saúde, e o machine learning, a sacar algo útil deles.",
     "toolkit.title": "Ferramentas.",
